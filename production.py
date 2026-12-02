@@ -47,6 +47,36 @@ shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
 runpy.run_path(str(ROOT / 'build.py'), run_name='__main__')
 routes = json.loads((ROOT / 'data/routes.json').read_text())
 
+GUIDE_PATHS = {
+    '/body-odor/', '/external-washes/', '/underarm-products/', '/odor-and-menopause/',
+    '/gentle-care/', '/ingredient-labels/', '/probiotics/', '/probiotics/uro-capsules/',
+    '/gummies-vs-capsules/', '/when-to-get-checked/', '/appointment-checklist/',
+    '/reddit-recommendations/', '/our-method/', '/dry-itchy-skin/', '/persimmon-soap-check/',
+    '/washes/vanicream-gentle-body-wash/', '/washes/dove-ultra-sensitive/',
+    '/washes/love-wellness-ph-balanced-cleanser/', '/washes/mirai-persimmon-body-wash/',
+    '/washes/mirai-unscented-bar/', '/washes/lume-unscented-wash/',
+}
+AUTHOR_BYLINE = 'By <a href="/about/">Ryan Moalemi</a>'
+
+def add_author_byline(path, page):
+    """Name the person responsible for a guide. No portrait: do not imply an AI image is the author."""
+    if path not in GUIDE_PATHS or AUTHOR_BYLINE in page:
+        return page
+    byline = '<p class="byline">'+AUTHOR_BYLINE+'</p>'
+    if '<p class="byline">' in page:
+        return page.replace('<p class="byline">', '<p class="byline">'+AUTHOR_BYLINE+' · ', 1)
+    # Keep an illustrative quote portrait attached to the quotation, not the byline.
+    moved = re.sub(
+        r'(<h1>.*?</h1>)(<figure class="portrait-quote\b.*?</figure>)',
+        r'\1\2'+byline,
+        page,
+        count=1,
+        flags=re.S,
+    )
+    if moved != page:
+        return moved
+    return re.sub(r'(<h1>.*?</h1>)', r'\1'+byline, page, count=1, flags=re.S)
+
 def replace_article(page, title, dek, body):
     page = re.sub(r'<h1>.*?</h1>', f'<h1>{title}</h1>', page, count=1, flags=re.S)
     page = re.sub(r'<p class="dek">.*?</p>', f'<p class="dek">{dek}</p>', page, count=1, flags=re.S)
@@ -132,6 +162,7 @@ gtag('config', '''+json.dumps(measurement_id)+''', {
     page = page.replace('↗', '<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>')
     from journey import internalize_sources
     page = internalize_sources(page)
+    page = add_author_byline(path, page)
     if path in {'/privacy/','/affiliate-disclosure/','/our-method/','/sources/'}:
         page = page.replace(' · Not clinically reviewed', '')
     # A new stylesheet URL prevents returning visitors from keeping an older layout.
