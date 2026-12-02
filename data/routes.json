@@ -120,6 +120,26 @@
     "description": "Read positive and mixed customer experiences, check the capsule formula and compare Amazon options."
   },
   {
+    "path": "/about/",
+    "title": "About Ryan Moalemi",
+    "description": "Ryan Moalemi runs these guides, how ingredient labels are checked, and the line between general information and medical advice."
+  },
+  {
+    "path": "/contact/",
+    "title": "Contact",
+    "description": "Email Ryan Moalemi at ryan@menopausewash.com about these guides, a correction, or a privacy question."
+  },
+  {
+    "path": "/dry-itchy-skin/",
+    "title": "Itchy After Showering in Menopause? Body Washes That Don't Strip Skin",
+    "description": "Dry, itchy skin after every shower? Compare fragrance-free washes and bars for menopause skin, plus the \"fragrance-free\" labels that still list essential oils."
+  },
+  {
+    "path": "/persimmon-soap-check/",
+    "title": "Is Your Persimmon Soap Real? A 60-Second Label Check for Menopause Odor",
+    "description": "Persimmon soap for musty menopause odor: what to look for on the label, where to use it, why it dries some skin, and what the one human study actually tested."
+  },
+  {
     "path": "/product-finder/",
     "title": "Find your next step",
     "description": "A few questions to find a useful next step."
