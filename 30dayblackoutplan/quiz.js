@@ -167,6 +167,11 @@
       });
     }
 
+    document.querySelectorAll("[data-checkout]").forEach(function (button) {
+      button.setAttribute("data-stripe-checkout-url", STRIPE_CHECKOUT_URL);
+      button.addEventListener("click", onCheckout);
+    });
+
     document.getElementById("checkout-close").addEventListener("click", closeCheckout);
     document.getElementById("checkout-modal").addEventListener("click", function (event) {
       if (event.target.id === "checkout-modal") closeCheckout();
@@ -389,7 +394,7 @@
       button.setAttribute("data-stripe-checkout-url", STRIPE_CHECKOUT_URL);
       button.addEventListener("click", onCheckout);
       offer.append(button);
-      offer.append(el("p", "fine", "The price is not set, and this preview does not take payment. The button uses an empty Stripe Checkout placeholder."));
+      offer.append(el("p", "fine", "$37 instant access with a 30-day money-back guarantee, pending approval. This preview does not take payment. The button uses an empty Stripe Checkout placeholder."));
       return offer;
     }
 
