@@ -89,23 +89,20 @@
     </section>
 
     <section class="check cf-wrap cf-check" id="check" aria-labelledby="check-title">
-      <div class="check-intro">
-        <p class="kicker">Blackout Readiness Check</p>
-        <h2 id="check-title">Six failure points. Then your score.</h2>
-      </div>
-      <ol class="track" id="quiz-track" aria-label="Readiness check progress">
-        <li data-step="0" aria-current="step"><span class="sr-only">Question </span>1</li>
-        <li data-step="1"><span class="sr-only">Question </span>2</li>
-        <li data-step="2"><span class="sr-only">Question </span>3</li>
-        <li data-step="3"><span class="sr-only">Question </span>4</li>
-        <li data-step="4"><span class="sr-only">Question </span>5</li>
-        <li data-step="5"><span class="sr-only">Question </span>6</li>
-        <li data-step="6" data-unlock aria-current="false">Score &amp; Plan</li>
-      </ol>
-      <div id="quiz-root">
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-indicator" id="quiz-track" role="status" aria-live="polite">
+          <p class="quiz-eyebrow">60-second blackout quiz</p>
+          <div class="quiz-progress-row">
+            <div class="quiz-bar" aria-hidden="true"><span class="quiz-bar-fill" id="quiz-bar-fill"></span></div>
+            <p class="quiz-count" id="quiz-count">1 / 6</p>
+          </div>
+        </div>
+        <h2 id="check-title" class="sr-only">Blackout Readiness Check</h2>
+        <div id="quiz-root">
         <noscript>
           <p>The check runs in this browser and does not send your answers anywhere. With JavaScript off, the six failure points are still the ones in the guide: exposed pipes and shut-offs (Days 14 and 05), fridge and freezer food (Day 09 and page 34), a gas smell (Day 05 and page 32), generator placement and indoor heat (Days 07, 16, 10, and 06), a light you can grab in the dark (Day 04), and refrigerated medicine or medical power (Days 02 and 03).</p>
         </noscript>
+        </div>
       </div>
     </section>
 

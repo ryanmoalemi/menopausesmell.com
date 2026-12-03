@@ -308,3 +308,92 @@ body.cf {
 @media (prefers-reduced-motion: reduce) {
   .cf-btn { transition: none; }
 }
+
+
+/* Compact one-screen quiz card */
+#check.cf-check {
+  padding-top: 1.4rem;
+  scroll-margin-top: 0.6rem;
+}
+#quiz-card {
+  scroll-margin-top: 0.6rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  padding: 0.85rem 0.9rem 0.9rem;
+}
+.quiz-indicator { display: grid; gap: 0.4rem; margin: 0 0 0.55rem; }
+.quiz-eyebrow {
+  margin: 0;
+  color: var(--cf-red);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  text-align: left;
+}
+.quiz-progress-row { display: grid; grid-template-columns: 1fr auto; gap: 0.7rem; align-items: center; }
+.quiz-bar { height: 6px; border-radius: 999px; background: #ececec; overflow: hidden; }
+.quiz-bar-fill { display: block; height: 100%; width: 16.66%; background: var(--cf-red); border-radius: inherit; transition: width 180ms ease; }
+.quiz-count { margin: 0; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.04em; color: #111; }
+#quiz-root { scroll-margin-top: 0.6rem; }
+.cf-check .panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  gap: 0.55rem;
+}
+.cf-check .question {
+  font-size: 1.12rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-align: left;
+}
+.cf-check .options { gap: 0.38rem; }
+.cf-check .option {
+  padding: 0.52rem 0.65rem;
+  border-radius: 10px;
+  min-height: 0;
+  align-items: flex-start;
+}
+.cf-check .option-text {
+  font-size: 0.9rem;
+  line-height: 1.28;
+}
+.cf-check .option-mark { width: 1.05rem; height: 1.05rem; margin-top: 0.12rem; flex: 0 0 auto; }
+.cf-check .quiz-actions {
+  margin-top: 0.1rem;
+  display: flex;
+  justify-content: flex-start;
+}
+.quiz-back, .quiz-hint {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: #555;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quiz-hint { text-decoration: none; cursor: default; font-weight: 600; }
+.quiz-back:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+@media (min-width: 700px) {
+  #quiz-card { padding: 1.15rem 1.25rem 1.2rem; }
+  .cf-check .question { font-size: 1.45rem; }
+  .cf-check .option-text { font-size: 1.02rem; }
+  .cf-check .option { padding: 0.7rem 0.85rem; }
+  .quiz-eyebrow { font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-bar-fill { transition: none; }
+}

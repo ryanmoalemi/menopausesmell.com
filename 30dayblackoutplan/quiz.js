@@ -150,6 +150,13 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function scrollQuizIntoView() {
+    var card = document.getElementById("quiz-card") || document.getElementById("check") || document.getElementById("quiz-root");
+    if (!card) return;
+    var top = card.getBoundingClientRect().top + window.pageYOffset - 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+
   function mount() {
     var rootNode = document.getElementById("quiz-root");
     var track = document.getElementById("quiz-track");
@@ -161,7 +168,7 @@
     if (start) {
       start.addEventListener("click", function (event) {
         event.preventDefault();
-        document.getElementById("quiz-root").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+        scrollQuizIntoView();
         var title = document.getElementById("question-title");
         if (title) title.focus({ preventScroll: true });
       });
@@ -186,20 +193,17 @@
     render();
 
     function renderTrack() {
-      var steps = track.querySelectorAll("[data-step]");
-      steps.forEach(function (step) {
-        var index = Number(step.getAttribute("data-step"));
-        var isUnlock = step.hasAttribute("data-unlock");
-        step.classList.remove("is-current", "is-done", "is-open");
-        if (isUnlock) {
-          if (state.step === questions.length) step.classList.add("is-current", "is-open");
-          step.setAttribute("aria-current", state.step === questions.length ? "step" : "false");
-          return;
-        }
-        if (index < state.step) step.classList.add("is-done");
-        if (index === state.step) step.classList.add("is-current");
-        step.setAttribute("aria-current", index === state.step ? "step" : "false");
-      });
+      var count = document.getElementById("quiz-count");
+      var fill = document.getElementById("quiz-bar-fill");
+      var onResults = state.step >= questions.length;
+      var current = onResults ? questions.length : state.step + 1;
+      if (count) count.textContent = onResults ? "Score" : current + " / " + questions.length;
+      if (fill) fill.style.width = Math.round((current / questions.length) * 100) + "%";
+      if (track) {
+        track.setAttribute("aria-label", onResults
+          ? "Quiz complete. Your score and fix plan."
+          : "Question " + current + " of " + questions.length);
+      }
     }
 
     function render() {
@@ -209,10 +213,24 @@
       else renderQuestion();
     }
 
+    function advanceFrom(value) {
+      state.answers[state.step] = value;
+      state.step += 1;
+      render();
+      if (state.step >= questions.length) focusResults();
+      else focusQuestion();
+    }
+
+    function goBack() {
+      if (state.step <= 0) return;
+      state.step -= 1;
+      render();
+      focusQuestion();
+    }
+
     function renderQuestion() {
       var question = questions[state.step];
       var panel = el("div", "panel");
-      var kicker = el("p", "kicker", "Question " + (state.step + 1) + " of 6");
       var title = el("h3", "question");
       title.id = "question-title";
       title.tabIndex = -1;
@@ -234,43 +252,25 @@
         mark.setAttribute("aria-hidden", "true");
         var text = el("span", "option-text", option.label);
         label.append(input, mark, text);
+        label.addEventListener("click", function (event) {
+          event.preventDefault();
+          input.checked = true;
+          advanceFrom(option.id);
+        });
         group.append(label);
       });
 
-      var error = el("p", "form-error");
-      error.id = "answer-error";
-      error.hidden = true;
-
       var actions = el("div", "quiz-actions");
       if (state.step > 0) {
-        var back = el("button", "btn btn-ghost", "Back");
+        var back = el("button", "quiz-back", "Back");
         back.type = "button";
-        back.addEventListener("click", function () {
-          state.step -= 1;
-          render();
-          focusQuestion();
-        });
+        back.addEventListener("click", goBack);
         actions.append(back);
+      } else {
+        var hint = el("p", "quiz-hint", "Tap an answer to continue.");
+        actions.append(hint);
       }
-      var next = el("button", "btn", state.step === questions.length - 1 ? "See my score and fix plan" : "Next question");
-      next.type = "button";
-      next.addEventListener("click", function () {
-        var selected = group.querySelector("input:checked");
-        if (!selected) {
-          error.hidden = false;
-          error.textContent = "Choose the line that matches your house.";
-          group.setAttribute("aria-invalid", "true");
-          group.setAttribute("aria-describedby", "answer-error");
-          return;
-        }
-        state.answers[state.step] = selected.value;
-        state.step += 1;
-        render();
-        if (state.step >= questions.length) focusResults();
-        else focusQuestion();
-      });
-      actions.append(next);
-      panel.append(kicker, title, group, error, actions);
+      panel.append(title, group, actions);
       rootNode.append(panel);
     }
 
@@ -368,7 +368,7 @@
         state.step = 0;
         state.answers = questions.map(function () { return null; });
         render();
-        document.getElementById("quiz-root").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+        scrollQuizIntoView();
         focusQuestion();
       });
       panel.append(retake);
@@ -399,11 +399,13 @@
     }
 
     function focusQuestion() {
+      scrollQuizIntoView();
       var title = document.getElementById("question-title");
       if (title) title.focus({ preventScroll: true });
     }
 
     function focusResults() {
+      scrollQuizIntoView();
       var title = document.getElementById("results-title");
       if (title) title.focus({ preventScroll: true });
     }
