@@ -162,6 +162,97 @@
   .pipe-after{transform:rotate(.8deg)}
 }
 
+.phone-program {
+  container-type:inline-size;
+  overflow:hidden;isolation:isolate;border-radius:24px;
+  color:#fff;
+  background:radial-gradient(ellipse at 50% 77%,#75e4e8 0,#318bd2 28%,transparent 60%),linear-gradient(145deg,#153a96 0%,#1546b2 48%,#2077c4 100%);
+}
+.phone-intro {padding:clamp(25px,4.5cqw,46px) 20px 0;text-align:center;position:relative;z-index:2}
+.phone-intro h2 {max-width:15em;margin:auto;color:#fff;font-size:clamp(33px,5.2cqw,58px);letter-spacing:-.052em;line-height:1.03}
+.phone-intro h2 span {color:#ffdf52}
+.phone-intro p {margin:12px auto 0;max-width:38em;font-size:clamp(16px,2cqw,20px);line-height:1.38;color:#f7fdff}
+.phone-stage {
+  --device-w:clamp(155px,27cqw,231px);
+  width:100%;height:calc(var(--device-w)*2.10 + 26px);
+  position:relative;isolation:isolate;touch-action:pan-y;
+}
+.phone-stage::before {
+  content:"";position:absolute;bottom:1%;left:10%;right:10%;height:23%;
+  background:radial-gradient(ellipse,#0a246561 0%,transparent 68%);pointer-events:none;
+}
+.lesson-device {
+  --shift:0px;--rise:0px;--angle:0deg;--scale:1;
+  display:block;position:absolute;top:50%;left:50%;width:var(--device-w);height:calc(var(--device-w)*1.96);
+  padding:5px;border:1px solid #18222a;border-radius:calc(var(--device-w)*.148);margin:0;
+  color:#152438;text-align:left;font-family:DM,Arial,sans-serif;
+  background:linear-gradient(110deg,#e6edef 0%,#7a878e 2%,#3b4b57 5%,#13202a 15%,#576b78 66%,#e2eeee 94%,#7c878e 99%);
+  box-shadow:inset 1px 1px 1px #fff9,inset -2px -1px 1px #0f1a27,2px 9px 14px #09295766;
+  transform:translate(-50%,-50%) translate(var(--shift),var(--rise)) rotate(var(--angle)) scale(var(--scale));
+  transition:transform .34s ease,box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.lesson-device[data-slot="center"] {z-index:3;}
+.lesson-device[data-slot="left"] {--shift:calc(var(--device-w)*-1.03);--rise:12px;--angle:-7deg;--scale:.89;z-index:1;}
+.lesson-device[data-slot="right"] {--shift:calc(var(--device-w)*1.03);--rise:12px;--angle:7deg;--scale:.89;z-index:1;}
+.lesson-device:focus-visible {outline:3px solid #ffe638;outline-offset:3px;z-index:4;}
+.phone-face {
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;overflow:hidden;
+  width:100%;height:100%;border:3px solid #0d171f;border-radius:calc(var(--device-w)*.128);
+  background:#fffdf6;
+}
+.phone-face::before {
+  content:"";position:absolute;z-index:1;left:50%;top:5px;transform:translateX(-50%);
+  width:26%;height:8px;border-radius:9px;background:#10191f;
+  box-shadow:inset -3px 0 0 1px #263645;
+}
+.lesson-device[data-day="01"] {--tone:#69e4d3}
+.lesson-device[data-day="04"] {--tone:#ffe353}
+.lesson-device[data-day="26"] {--tone:#ffa9ad}
+.phone-cover {display:block;padding:calc(var(--device-w)*.115) 11px 9px;background:var(--tone);}
+.phone-day {display:block;font-size:clamp(12px,1.5cqw,15px);font-weight:700;color:#29394b;line-height:1.22;}
+.phone-name {display:block;margin-top:3px;font:800 clamp(21px,2.9cqw,30px)/1.03 Archivo,Arial,sans-serif;letter-spacing:-.045em;}
+.phone-face>img {width:100%;height:100%;object-fit:cover;min-height:0;}
+.lesson-device[data-day="01"] img {object-position:58% center;}
+.phone-bottom {display:block;position:relative;padding:9px 12px 15px;background:#fffdf6;line-height:1.2}
+.phone-sample{display:block;color:#455469;font-size:clamp(10px,1.35cqw,12px);font-weight:700;letter-spacing:.05em}
+.phone-step-title{display:block;margin-top:2px;font:800 clamp(16px,2cqw,20px)/1.1 Archivo,Arial,sans-serif;letter-spacing:-.035em}
+.phone-open{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d7d7cc;margin-top:7px;padding-top:5px;font-size:clamp(12px,1.5cqw,14px);font-weight:700}
+.phone-open i{height:7px;width:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:3px}
+.phone-bottom::after {content:"";position:absolute;bottom:5px;left:36%;width:28%;height:3px;border-radius:4px;background:#2c3539;}
+.phone-selector {display:flex;justify-content:center;flex-wrap:wrap;gap:7px;position:relative;z-index:4;padding:0 12px clamp(23px,3.3cqw,36px);}
+.phone-selector button {background:#173d86;color:white;border:1px solid #a9d7ff;padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px;line-height:1.2;min-height:42px;}
+.phone-selector button[aria-pressed="true"]{color:#12253b;background:#ffdf52;border-color:#ffdf52;}
+.phone-selector button:focus-visible {outline:3px solid white;outline-offset:2px}
+@container (max-width:550px) {
+  .phone-stage {--device-w:clamp(158px,48cqw,205px);height:calc(var(--device-w)*2 + 22px);}
+  .lesson-device[data-slot="left"]{--shift:calc(var(--device-w)*-.88);--angle:-9deg;--scale:.85}
+  .lesson-device[data-slot="right"]{--shift:calc(var(--device-w)*.88);--angle:9deg;--scale:.85}
+  .phone-intro h2{max-width:12em}
+  .phone-intro p{margin-top:9px}
+  .phone-selector{gap:6px}
+  .phone-selector button{font-size:14px;padding:7px 13px}
+}
+@media(max-width:625px){.deskbreak{display:none}}
+@media(prefers-reduced-motion:reduce){.lesson-device{transition:none}}
+body:has(#lesson-reader[open]) {overflow:hidden}
+#lesson-reader {width:min(445px,calc(100vw - 24px));max-height:92vh;max-height:92dvh;margin:auto;border:0;border-radius:20px;padding:0;box-shadow:0 18px 70px #10192d66;color:#152438;background:#fffdf7;overflow:auto;overscroll-behavior:contain}
+#lesson-reader::backdrop{background:#0e192cd9;}
+.reader-heading{position:relative;padding:18px 52px 15px 21px;background:var(--reader-accent,#ffe353)}
+.reader-day,.reader-count{font:700 14px/1.25 DM,Arial,sans-serif;letter-spacing:.02em}
+.reader-heading h2{font-size:clamp(23px,5vw,32px);line-height:1.09;text-wrap:initial;margin:4px 0 0}
+[data-reader-close]{position:absolute;top:11px;right:10px;min-width:40px;height:40px;border-radius:50%;background:#fff9;font:600 29px/1 DM,Arial}
+.reader-photo{display:block;width:100%;height:clamp(120px,31vh,245px);object-fit:contain;background:#14243b}
+.reader-copy{padding:16px 21px 0}
+.reader-count{color:#825118}
+.reader-copy h3{font-size:clamp(22px,4.4vw,28px);line-height:1.08;margin:5px 0 8px;text-align:left;text-wrap:initial}
+.reader-text{font-size:17px;line-height:1.4}
+.reader-controls{display:flex;justify-content:space-between;gap:8px;padding:18px 21px 20px}
+.reader-controls button{min-height:43px;padding:8px 14px;background:#152438;color:#fff;border-radius:30px;font-size:15px;font-weight:700}
+.reader-controls [data-step-prev]{background:#e7f0f5;color:#172837}
+.reader-controls button:disabled{opacity:.48;cursor:default}
+@media(max-height:530px){.reader-photo{height:108px}.reader-copy,.reader-heading{padding-top:10px}.reader-controls{padding-block:10px}}
+
 #house-tour {
   --ht-cobalt: #1648be;
   --ht-sun: #ffdc38;
@@ -419,8 +510,85 @@
 </section>
 
 <div class="story-bg story-second"><div class="shell story-grid"><div class="story-main">
-<section class="program" id="program"><div class="showcase"><div class="stage-copy"><span class="eyebrow">The digital field guide</span><h2>Meet the <span>30 Day Blackout Plan.</span></h2><p>Open one lesson. See what you’ll need. Follow four photos as you do the job, then have someone else in the house show you where everything is.</p></div><img data-pic="product" alt="The digital field guide cover on a tablet with the printable Fridge Command Sheet and 30-day progress tracker."></div>
+<section class="program phone-program" id="program" aria-labelledby="phone-heading">
+  <header class="phone-intro">
+    <h2 id="phone-heading">Inside the <span>30 Day Blackout Plan</span></h2>
+    <p>Pick a phone to see the photos and steps from one of Jack’s lessons.</p>
+  </header>
+  <div class="phone-stage">
+    
+        <button type="button" class="lesson-device" data-day="01" data-slot="left"
+                aria-haspopup="dialog" aria-controls="lesson-reader" aria-label="Open Day 01, Water Reserve">
+          <span class="phone-face">
+            <span class="phone-cover">
+              <span class="phone-day">DAY 01</span>
+              <span class="phone-name">Water Reserve</span>
+            </span>
+            <img data-pic="water" alt="">
+            <span class="phone-bottom">
+              <span class="phone-sample">STEP 1 OF 4</span>
+              <span class="phone-step-title">Count your gallons</span>
+              <span class="phone-open">Open lesson <i aria-hidden="true"></i></span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="lesson-device" data-day="04" data-slot="center"
+                aria-haspopup="dialog" aria-controls="lesson-reader" aria-label="Open Day 04, Lights, Power Bank &amp; Radio">
+          <span class="phone-face">
+            <span class="phone-cover">
+              <span class="phone-day">DAY 04</span>
+              <span class="phone-name">Lights &amp; Backup Power</span>
+            </span>
+            <img data-pic="day04-cover" alt="">
+            <span class="phone-bottom">
+              <span class="phone-sample">STEP 1 OF 4</span>
+              <span class="phone-step-title">Set out two lights</span>
+              <span class="phone-open">Open lesson <i aria-hidden="true"></i></span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="lesson-device" data-day="26" data-slot="right"
+                aria-haspopup="dialog" aria-controls="lesson-reader" aria-label="Open Day 26, Grab-and-Go Bags">
+          <span class="phone-face">
+            <span class="phone-cover">
+              <span class="phone-day">DAY 26</span>
+              <span class="phone-name">Grab-and-Go Bags</span>
+            </span>
+            <img data-pic="day26-cover" alt="">
+            <span class="phone-bottom">
+              <span class="phone-sample">STEP 1 OF 4</span>
+              <span class="phone-step-title">Choose each person’s bag</span>
+              <span class="phone-open">Open lesson <i aria-hidden="true"></i></span>
+            </span>
+          </span>
+        </button>
+  </div>
+  <div class="phone-selector" role="group" aria-label="Bring a lesson to the front">
+    <button type="button" data-phone-day="01" aria-pressed="false">Water</button>
+    <button type="button" data-phone-day="04" aria-pressed="true">Lighting</button>
+    <button type="button" data-phone-day="26" aria-pressed="false">Go-bags</button>
+  </div>
 </section>
+<dialog id="lesson-reader" aria-labelledby="reader-title">
+  <article class="reader-page">
+    <div class="reader-heading">
+      <p class="reader-day"></p>
+      <button type="button" data-reader-close aria-label="Close lesson preview">×</button>
+      <h2 id="reader-title"></h2>
+    </div>
+    <div class="reader-step" aria-live="polite" aria-atomic="true">
+      <img class="reader-photo" data-pic="day04-step1" alt="">
+      <div class="reader-copy">
+        <p class="reader-count"></p><h3></h3><p class="reader-text"></p>
+      </div>
+    </div>
+    <div class="reader-controls">
+      <button type="button" data-step-prev>Previous step</button>
+      <button type="button" data-step-next>Next step</button>
+    </div>
+  </article>
+</dialog>
+
 <section class="reviews" id="reviews"><div class="review-head"><div><h2>Customer reviews</h2></div><div class="navs"><button type="button" aria-label="Previous reviews" id="rev-prev">‹</button><button type="button" aria-label="Next reviews" id="rev-next">›</button></div></div><p class="fine">Fictional reviews for this mockup.</p><div class="review-track" id="review-track" aria-label="Sample review storyboards"><button class="review" data-story="review0" data-title="Dana · The shutoff" data-quote="I knew which valve it was. The surprise was finding out nobody else in my house did. Now my daughter can walk straight to it." aria-label="Open fictional review storyboard, Dana · The shutoff"><img data-pic="review0" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“My daughter can find it now.”</span><b>Dana · The shutoff</b></button><button class="review" data-story="review1" data-title="Peter · Water reserve" data-quote="We had a few jugs tucked away. When I counted them for the whole family, I finally knew how long they would last." aria-label="Open fictional review storyboard, Peter · Water reserve"><img data-pic="review1" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“I finally counted the jugs.”</span><b>Peter · Water reserve</b></button><button class="review" data-story="review2" data-title="Ruth · Check-ins" data-quote="Both my kids assumed the other one would call. Now we have one person who makes the first call and a neighbor who knows the plan." aria-label="Open fictional review storyboard, Ruth · Check-ins"><img data-pic="review2" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We picked who calls first.”</span><b>Ruth · Check-ins</b></button><button class="review" data-story="review3" data-title="Marco · Dinner drill" data-quote="We had plenty of food. What we couldn’t find was the can opener. The practice dinner caught that on an ordinary Tuesday." aria-label="Open fictional review storyboard, Marco · Dinner drill"><img data-pic="review3" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We found the missing opener.”</span><b>Marco · Dinner drill</b></button></div></section>
 </div><aside class="aside" aria-label="30 Day Blackout Plan offer">
   <div class="sticky-card">
@@ -475,7 +643,7 @@
   </article>
 </section></main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
@@ -869,5 +1037,103 @@
   fitFinalStop();
   window.addEventListener('pageshow', queueUpdate);
   updateFromScroll();
+})();
+</script><script>window.PHONE_LESSONS=[{"day": "01", "name": "Store three days of water", "title": "Water Reserve", "steps": [{"title": "Count your gallons", "body": "Allow at least one US gallon per person each day. For four people over three days, that\u2019s 12 gallons."}, {"title": "Check the seals", "body": "Look for leaks, cracks or broken cap seals as you check each jug."}, {"title": "Pick a sturdy shelf", "body": "Spread the weight across low shelves in a cool, dark spot away from cleaning supplies."}, {"title": "Mark the first jug", "body": "Put the earliest-dated jug in front and replace it when you use it."}]}, {"day": "04", "name": "Find light and local news", "title": "Lights, Power Bank & Radio", "steps": [{"title": "Set out two lights", "body": "Put a headlamp within reach of your bed and a flashlight by the exit. Test both."}, {"title": "Test the power bank", "body": "Unplug the charged bank, connect your phone and check for the charging symbol. Keep that cable with the bank."}, {"title": "Tune the radio", "body": "Find a clear local news station on battery power and write the frequency on the radio."}, {"title": "Set up local alerts", "body": "Enable emergency alerts on your phone and leave your utility\u2019s outage number on paper beside the radio."}]}, {"day": "26", "name": "Pack a bag you can carry", "title": "Grab-and-Go Bags", "steps": [{"title": "Choose each person\u2019s bag", "body": "Pick a bag each person can carry or move with their mobility aid."}, {"title": "Pack the basics", "body": "Pack water, ready-to-eat snacks, dry clothes and hygiene supplies. Keep heavier items close to your back."}, {"title": "Fill a dry pocket", "body": "Tuck your medication list, contact numbers and ID copies into a pocket that stays dry."}, {"title": "Try it on", "body": "Take the packed bag to the exit, then adjust the straps or arrange help if you need it."}]}];(() => {
+  const section = document.getElementById('program');
+  const dialog = document.getElementById('lesson-reader');
+  const lessons = window.PHONE_LESSONS;
+  if (!section || !dialog || !lessons?.length) return;
+
+  const devices = Array.from(section.querySelectorAll('.lesson-device'));
+  const selectors = Array.from(section.querySelectorAll('[data-phone-day]'));
+  const stage = section.querySelector('.phone-stage');
+  const previous = dialog.querySelector('[data-step-prev]');
+  const next = dialog.querySelector('[data-step-next]');
+  const close = dialog.querySelector('[data-reader-close]');
+  let active = lessons.findIndex(lesson => lesson.day === '04');
+  let step = 0;
+  let opener;
+
+  function select(index) {
+    active = (index + lessons.length) % lessons.length;
+    const day = lessons[active].day;
+    devices.forEach((device, i) => {
+      const side = (i - active + lessons.length) % lessons.length;
+      device.dataset.slot = ['center', 'right', 'left'][side];
+    });
+    selectors.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.phoneDay === day)));
+  }
+
+  function showStep() {
+    const lesson = lessons[active];
+    const detail = lesson.steps[step];
+    const image = dialog.querySelector('.reader-photo');
+    image.src = window.IMAGES['day' + lesson.day + '-step' + (step + 1)];
+    dialog.querySelector('.reader-count').textContent = 'Step ' + (step + 1) + ' of ' + lesson.steps.length;
+    dialog.querySelector('.reader-copy h3').textContent = detail.title;
+    dialog.querySelector('.reader-text').textContent = detail.body;
+    previous.disabled = step === 0;
+    next.textContent = step === lesson.steps.length - 1 ? 'Finish preview' : 'Next step';
+  }
+
+  function openLesson(button) {
+    const index = lessons.findIndex(item => item.day === button.dataset.day);
+    select(index);
+    step = 0;
+    opener = button;
+    dialog.style.setProperty('--reader-accent', getComputedStyle(button).getPropertyValue('--tone'));
+    dialog.querySelector('.reader-day').textContent = 'Day ' + lessons[active].day + ' · Lesson preview';
+    document.getElementById('reader-title').textContent = lessons[active].title;
+    showStep();
+    dialog.showModal();
+    close.focus({preventScroll:true});
+  }
+
+  devices.forEach(button => button.addEventListener('click', () => openLesson(button)));
+  selectors.forEach((button, i) => {
+    button.addEventListener('click', () => select(i));
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      select(i + (event.key === 'ArrowRight' ? 1 : -1));
+      selectors[active].focus({preventScroll:true});
+    });
+  });
+
+  let origin;
+  let suppressClickUntil = 0;
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse') origin = {x:event.clientX, y:event.clientY};
+  });
+  stage.addEventListener('pointercancel', () => { origin = null; });
+  stage.addEventListener('pointerup', event => {
+    if (!origin) return;
+    const dx = event.clientX - origin.x;
+    const dy = event.clientY - origin.y;
+    origin = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    select(active + (dx < 0 ? 1 : -1));
+    suppressClickUntil = performance.now() + 450;
+  });
+  stage.addEventListener('click', event => {
+    if (event.detail && performance.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  previous.addEventListener('click', () => { if (step > 0) { step--; showStep(); } });
+  next.addEventListener('click', () => {
+    if (step === lessons[active].steps.length - 1) dialog.close();
+    else { step++; showStep(); }
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus({preventScroll:true}); });
+  select(active);
 })();
 </script></body></html>
