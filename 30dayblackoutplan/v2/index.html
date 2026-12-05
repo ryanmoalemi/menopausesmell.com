@@ -254,147 +254,113 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 @media(max-height:530px){.reader-photo{height:108px}.reader-copy,.reader-heading{padding-top:10px}.reader-controls{padding-block:10px}}
 
 .plan-compare {
-  --compare-ink: #112945;
-  --compare-plan-fill: #36d8bc;
-  --compare-rule: #bfcac7;
-  --compare-stripe: #fff0e9;
-  color: var(--compare-ink);
-  background: #fffdf8;
-  border: 1px solid #e4dacc;
+  --cmp-ink: #122c46;
+  --cmp-teal: #36d8bc;
+  --cmp-rule: #c6d7d8;
+  margin-top: clamp(38px, 4.5vw, 68px);
+  border: 1px solid #c1d8dc;
   border-radius: 24px;
-  padding: clamp(22px, 3.3vw, 50px);
-  margin-top: clamp(36px, 4.2vw, 64px);
+  padding: clamp(26px, 3.9vw, 58px) clamp(18px, 3.4vw, 48px) clamp(24px, 3.1vw, 45px);
+  background: linear-gradient(158deg, #e2f2f6 0%, #f1f7f5 43%, #fffaf1 100%);
+  color: var(--cmp-ink);
 }
+.compare-heading {text-align: center}
 .compare-heading h2 {
-  max-width: 21ch;
-  font-size: clamp(34px, 3.75vw, 58px);
-  line-height: 1.01;
-  text-wrap: pretty;
+  margin: 0 auto;
+  font-size: clamp(36px, 4.1vw, 63px);
+  letter-spacing: -.055em;
+  line-height: 1.02;
 }
-.compare-heading h2 span {color: #006f64; display: block}
+.compare-heading h2 em {
+  display: block; color: #075f59;
+  font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -.045em;
+}
 .compare-heading p {
-  max-width: 54ch;
-  margin-top: 14px;
-  font-size: clamp(17px, 1.47vw, 22px);
-  line-height: 1.4;
+  max-width: 49ch; margin: 14px auto 0;
+  color: #30485b; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.43;
 }
 .compare-matrix {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin-top: clamp(23px, 3vw, 39px);
-  font-size: clamp(17px, 1.55vw, 23px);
-  line-height: 1.2;
+  --cmp-radius: 16px;
+  border-collapse: separate; border-spacing: 0; table-layout: fixed;
+  width: 100%; margin: clamp(25px, 2.8vw, 40px) 0 0;
+  font-size: clamp(17px, 1.45vw, 22px); line-height: 1.25;
 }
-.compare-label-col {width: 48%}
-.compare-matrix th, .compare-matrix td {padding: 0}
-.compare-matrix thead th {font: 800 clamp(16px, 1.6vw, 23px)/1.1 Archivo, Arial, sans-serif; letter-spacing: -.035em}
-.compare-matrix thead .compare-feature {
-  text-align: left;
-  vertical-align: bottom;
-  padding: 0 14px 15px 0;
-  color: #435265;
-  font: 700 clamp(14px, 1.15vw, 18px)/1.24 DM, Arial, sans-serif;
-  letter-spacing: 0;
+.compare-scenario-col {width: 29%}
+.compare-alone-col {width: 33%}
+.compare-matrix th, .compare-matrix td {border: 0; padding: 0}
+.compare-matrix thead th {vertical-align: bottom}
+.compare-matrix thead .compare-scenario {
+  text-align: left; padding: 0 12px 15px 0;
+  color: #3c5362; font: 700 15px/1.18 DM, Arial, sans-serif;
 }
-.compare-matrix th.compare-plan, .compare-matrix th.compare-generator {
-  vertical-align: bottom;
-  padding: 16px 4px 15px;
-  border-radius: 14px 14px 0 0;
-}
-.compare-matrix th.compare-plan {background: var(--compare-plan-fill)}
-.compare-matrix th.compare-generator {color: #475463}
-.compare-plan > span:not(.compare-book), .compare-generator > span {display:block}
-.compare-book {
-  display: flex; align-items: center; justify-content: center;
-  width: 34px; height: 38px;
-  margin: 1px auto 10px;
-  border: 2px solid var(--compare-ink);
-  border-right-width: 4px;
-  border-radius: 2px 4px 4px 2px;
-  background: var(--compare-ink);
-  color: #82f4dc;
-  font: 800 19px/1 Archivo, Arial, sans-serif;
-  box-shadow: inset 2px 0 var(--compare-ink), inset 3px 0 #77dfcb, 2px 2px #e9fff6, 3px 3px var(--compare-ink);
-  transform: rotate(-8deg);
-}
-.compare-generator svg {display: block; margin: 0 auto 10px; height: 40px; width: 47px}
-.compare-matrix tbody .compare-feature {
-  font-weight: 700;
-  text-align: left;
-  letter-spacing: -.022em;
-  padding: 12px 17px;
-  border-left: 1px solid var(--compare-rule);
-}
-.compare-matrix summary {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; min-height: 44px;
-  list-style: none; cursor: pointer;
-}
-.compare-matrix summary::-webkit-details-marker {display: none}
-.compare-matrix summary::after {
-  content: '+';
-  display: grid; place-items: center; flex: none;
-  width: 23px; height: 23px;
-  border-radius: 50%; border: 1px solid #9ba9b0;
-  font: 600 18px/1 DM, Arial, sans-serif; color: #27435b;
-}
-.compare-matrix details[open] summary::after {content: '−'}
-.compare-matrix summary:focus-visible {outline: 3px solid #145bb4; outline-offset: 3px; border-radius: 3px}
-.compare-matrix summary:hover {color: #006f64}
-.compare-matrix details p {font: 400 clamp(15px, 1.15vw, 17px)/1.45 DM, Arial, sans-serif; letter-spacing: 0; padding: 8px 0 3px}
-.compare-matrix details b {display: block; color: #00685b; margin-bottom: 4px}
-.compare-matrix tbody td {
-  height: 65px; text-align: center; vertical-align: middle;
-}
-.compare-matrix tbody td:nth-child(2) {background: var(--compare-plan-fill)}
-.compare-matrix tbody td:last-child {border-right: 1px solid var(--compare-rule)}
-.compare-matrix tbody tr > :is(:first-child,:last-child) {background: white}
-.compare-matrix tbody tr:nth-child(even) > :is(:first-child,:last-child) {background: var(--compare-stripe)}
-.compare-matrix tbody tr:first-child > :is(:first-child,:last-child) {border-top: 1px solid var(--compare-rule)}
-.compare-matrix tbody tr:last-child > :is(:first-child,:last-child) {border-bottom: 1px solid var(--compare-rule)}
-.compare-matrix tbody tr:first-child th {border-top-left-radius: 12px}
-.compare-matrix tbody tr:first-child td:last-child {border-top-right-radius: 12px}
-.compare-matrix tbody tr:last-child th {border-bottom-left-radius: 12px}
-.compare-matrix tbody tr:last-child td:last-child {border-bottom-right-radius: 12px}
-.compare-matrix tbody tr:last-child td:nth-child(2) {border-radius: 0 0 12px 12px; box-shadow: 0 6px var(--compare-plan-fill)}
-.compare-check, .compare-cross {
-  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
-  width: 33px; height: 33px; border-radius: 50%;
-  color: white; background: #07534e;
+.compare-matrix .compare-alone, .compare-matrix .compare-plus {
   position: relative;
+  padding: 0 8px 17px;
+  text-align: center;
+  vertical-align: top;
 }
-.compare-check::before {content: ''; width: 13px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg)}
-.compare-matrix td:last-child :is(.compare-check,.compare-cross) {background: #505d69}
-.compare-cross::before, .compare-cross::after {content: ''; width: 15px; height: 2px; background: currentColor; border-radius: 2px; position: absolute; transform: rotate(45deg)}
-.compare-cross::after {transform: rotate(-45deg)}
-.compare-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.compare-matrix .compare-alone::before, .compare-matrix .compare-plus::before {
+  content: '';
+  position: absolute; inset: 22% 0 0;
+  background: #fff; border-radius: var(--cmp-radius) var(--cmp-radius) 0 0;
+}
+.compare-matrix .compare-plus::before {background: var(--cmp-teal)}
+.compare-photo {
+  position: relative; z-index: 1;
+  width: 100%; height: clamp(105px, 10vw, 155px); margin: 0 auto 9px;
+  object-fit: contain; object-position: center bottom;
+}
+.compare-alone .compare-photo {filter: saturate(.25); transform: scale(.85); transform-origin: center bottom}
+.compare-plus .compare-photo {transform: scale(1.18); transform-origin: center bottom}
+.compare-option {
+  position: relative; display: block; z-index: 1;
+  font: 800 clamp(18px, 1.8vw, 28px)/1.1 Archivo, Arial, sans-serif;
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.compare-matrix tbody th, .compare-matrix tbody td {
+  vertical-align: middle; padding: 15px 13px;
+  overflow-wrap: break-word;
+}
+.compare-matrix tbody th {
+  text-align: left; padding-left: 0; color: #243b50;
+  font-weight: 700; letter-spacing: -.025em; border-top: 1px dashed var(--cmp-rule);
+}
+.compare-matrix tbody td {text-align: center; color: #3b4c5b}
+.compare-matrix tbody td:nth-child(2) {background: white; border-top: 1px dashed var(--cmp-rule)}
+.compare-matrix tbody td:last-child {background: var(--cmp-teal); color: #073a37; font-weight: 700}
+.compare-matrix tbody tr:last-child td {border-radius: 0 0 var(--cmp-radius) var(--cmp-radius)}
+.compare-matrix tbody tr:last-child th {border-bottom: 1px dashed var(--cmp-rule)}
+.compare-matrix button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  margin: 5px auto 0; min-height: 31px;
+  border-radius: 99px; padding: 3px 12px;
+  font: 700 14px/1.2 DM, Arial, sans-serif;
+  color: #073e39; border: 1px solid #168976; background: transparent;
+}
+.compare-matrix button i {
+  display: inline-block; width: 0; height: 0; border-left: 6px solid currentColor; border-block: 4px solid transparent;
+}
+.compare-matrix button:hover {background: #b9f6e8}
+.compare-matrix button:focus-visible {outline: 3px solid #0b365e; outline-offset: 2px}
 @media (max-width: 625px) {
-  .plan-compare {padding: 24px 14px 19px; border-radius: 17px}
-  .compare-heading h2 {font-size: clamp(29px, 7.8vw, 40px); line-height: 1.04}
-  .compare-heading p {line-height: 1.38; font-size: 16px; margin-top: 11px}
-  .compare-matrix {font-size: 16px}
-  .compare-label-col {width: 47%}
-  .compare-matrix thead th {font-size: 15px}
-  .compare-matrix th.compare-plan, .compare-matrix th.compare-generator {padding: 12px 1px 10px; border-radius: 10px 10px 0 0}
-  .compare-book {width: 26px; height: 29px; font-size: 15px; margin-bottom: 8px}
-  .compare-generator svg {width: 36px; height: 30px; margin-bottom: 8px}
-  .compare-matrix tbody .compare-feature {padding: 6px 7px}
-  .compare-matrix summary {gap: 5px}
-  .compare-matrix summary::after {width: 17px; height: 17px; font-size: 14px}
-  .compare-matrix tbody td {height: 62px}
-  .compare-check,.compare-cross {width: 27px; height: 27px}
-}
-@media (max-width: 355px) {
-  .plan-compare {padding-inline: 10px}
-  .compare-label-col {width: 45%}
-  .compare-matrix thead th {font-size: 14px}
+  .plan-compare {border-radius: 18px; padding: 24px 10px 17px}
+  .compare-heading h2 {font-size: clamp(30px, 8vw, 44px)}
+  .compare-heading p {max-width: 39ch; font-size: 16px; line-height: 1.35; margin: 10px auto 0}
+  .compare-matrix {--cmp-radius: 11px; margin-top: 28px; font-size: clamp(15px, 3.9vw, 18px); line-height: 1.21}
+  .compare-scenario-col {width: 25%}
+  .compare-alone-col {width: 34%}
+  .compare-matrix thead .compare-scenario {font-size: 13px; padding: 0 5px 11px 0}
+  .compare-option {font-size: clamp(15px, 4vw, 20px); min-height: 2.2em}
+  .compare-option span {display: block}
+  .compare-matrix .compare-alone,.compare-matrix .compare-plus {padding: 0 4px 11px}
+  .compare-photo {height: clamp(62px, 18vw, 96px); margin-bottom: 7px}
+  .compare-matrix tbody th,.compare-matrix tbody td {padding: 12px 6px}
+  .compare-matrix tbody th {padding-left: 0}
+  .compare-matrix button {font-size: 13px; min-height: 36px; margin-top: 6px; padding-inline: 8px}
 }
 @media (forced-colors: active) {
-  .compare-check,.compare-cross {border: 2px solid CanvasText; color: CanvasText}
-  .compare-cross::before,.compare-cross::after {background: CanvasText}
   .compare-matrix th,.compare-matrix td {outline: 1px solid CanvasText}
+  .compare-matrix button {border: 1px solid ButtonText}
 }
 
 .pocket-section {
@@ -802,56 +768,50 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 
 <section id="compare" class="plan-compare" aria-labelledby="compare-heading">
   <header class="compare-heading">
-    <h2 id="compare-heading">What does the plan add <span>to your generator?</span></h2>
-    <p>Both setups give you backup power. Here’s what three lessons help you put in place at home.</p>
+    <h2 id="compare-heading">Your generator is running. <em>Now what?</em></h2>
+    <p>Both setups give you backup power. See what three lessons help your family put in place before the next outage.</p>
   </header>
   <table class="compare-matrix" aria-labelledby="compare-heading">
-    <colgroup><col class="compare-label-col"><col><col></colgroup>
+    <colgroup><col class="compare-scenario-col"><col class="compare-alone-col"><col></colgroup>
     <thead>
       <tr>
-        <th scope="col" class="compare-feature">What’s ready?</th>
-        <th scope="col" class="compare-plan">
-          <span class="compare-book" aria-hidden="true">30</span>
-          <span>Generator</span> <span>+ plan</span>
+        <th scope="col" class="compare-scenario">When this happens</th>
+        <th scope="col" class="compare-alone">
+          <img data-pic="compare-generator" alt="" class="compare-photo" width="620" height="413">
+          <span class="compare-option">Generator <span>alone</span></span>
         </th>
-        <th scope="col" class="compare-generator">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="9" width="48" height="26" rx="4"/><path d="M16 9V6a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3M9 35v2m36-2v2M31 17h12m-12 5h12m-12 5h7"/><circle cx="16" cy="22" r="7"/><path d="m17 18-3 4h4l-3 5"/></svg>
-          <span>Generator</span> <span>alone</span>
+        <th scope="col" class="compare-plus">
+          <img data-pic="compare-plan" alt="" class="compare-photo" width="524" height="450">
+          <span class="compare-option">Generator <span>+ plan</span></span>
         </th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row" class="compare-feature">Backup electricity</th>
-        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Yes, from your generator</span></td>
-        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Yes, from your generator</span></td>
+        <th scope="row">Power goes out</th>
+        <td>Power for connected appliances</td>
+        <td>Same backup power</td>
       </tr>
       <tr>
-        <th scope="row" class="compare-feature">
-          <details><summary>Three days of drinking water</summary>
-            <p><b>Day 01 · Water Reserve</b> Count the jugs your household needs, then give them a spot on a sturdy shelf.</p>
-          </details>
-        </th>
-        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Covered in Day 01</span></td>
-        <td><span class="compare-cross" aria-hidden="true"></span><span class="compare-sr">Requires separate preparation</span></td>
+        <th scope="row">The tap runs dry</th>
+        <td>Use the water on hand</td>
+        <td>Three days of water on the shelf
+          <button type="button" data-story="water" aria-label="Preview Day 1, Water Reserve" aria-haspopup="dialog"><i aria-hidden="true"></i> Day 01</button>
+        </td>
       </tr>
       <tr>
-        <th scope="row" class="compare-feature">
-          <details><summary>A map to your water shutoff</summary>
-            <p><b>Day 05 · Utility Shut-Offs &amp; Map</b> Mark the wall beside the shutoff and post a card that shows everyone where to find it.</p>
-          </details>
-        </th>
-        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Covered in Day 05</span></td>
-        <td><span class="compare-cross" aria-hidden="true"></span><span class="compare-sr">Requires separate preparation</span></td>
+        <th scope="row">A pipe bursts</th>
+        <td>Look for the shutoff</td>
+        <td>Follow the map to the valve
+          <button type="button" data-story="pipe" aria-label="Preview Day 5, Utility Shut-Offs and Map" aria-haspopup="dialog"><i aria-hidden="true"></i> Day 05</button>
+        </td>
       </tr>
       <tr>
-        <th scope="row" class="compare-feature">
-          <details><summary>A family check-in plan</summary>
-            <p><b>Day 29 · Family &amp; Neighbor Check-Ins</b> Pick who checks on Mom, when they’ll call, and who follows up if she misses the call. Try it with a test text.</p>
-          </details>
-        </th>
-        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Covered in Day 29</span></td>
-        <td><span class="compare-cross" aria-hidden="true"></span><span class="compare-sr">Requires separate preparation</span></td>
+        <th scope="row">Mom misses a call</th>
+        <td>Start calling around</td>
+        <td>A neighbor knows when to check in
+          <button type="button" data-story="checkin" aria-label="Preview Day 29, Family and Neighbor Check-Ins" aria-haspopup="dialog"><i aria-hidden="true"></i> Day 29</button>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -950,7 +910,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </article>
 </section></main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-generator":"assets/compare-generator-10882f25.webp","compare-plan":"assets/compare-plan-07fd331e.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
