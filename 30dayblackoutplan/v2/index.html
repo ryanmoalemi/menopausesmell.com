@@ -255,9 +255,9 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 
 .plan-compare {
   --compare-ink: #112945;
-  --compare-teal: #007666;
-  --compare-coral: #ad442b;
-  --compare-rule: #b9c6c6;
+  --compare-plan-fill: #36d8bc;
+  --compare-rule: #bfcac7;
+  --compare-stripe: #fff0e9;
   color: var(--compare-ink);
   background: #fffdf8;
   border: 1px solid #e4dacc;
@@ -303,8 +303,8 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   padding: 16px 4px 15px;
   border-radius: 14px 14px 0 0;
 }
-.compare-matrix th.compare-plan {background: #58dec6; border: 2px solid #159782; border-bottom: 0}
-.compare-matrix th.compare-generator {background: #ffab8c; border-right: 1px solid #e48c6e}
+.compare-matrix th.compare-plan {background: var(--compare-plan-fill)}
+.compare-matrix th.compare-generator {color: #475463}
 .compare-plan > span:not(.compare-book), .compare-generator > span {display:block}
 .compare-book {
   display: flex; align-items: center; justify-content: center;
@@ -324,8 +324,8 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   font-weight: 700;
   text-align: left;
   letter-spacing: -.022em;
-  padding: 12px 17px 12px 0;
-  border-block-start: 1px solid var(--compare-rule);
+  padding: 12px 17px;
+  border-left: 1px solid var(--compare-rule);
 }
 .compare-matrix summary {
   display: flex; align-items: center; justify-content: space-between;
@@ -347,22 +347,26 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 .compare-matrix details b {display: block; color: #00685b; margin-bottom: 4px}
 .compare-matrix tbody td {
   height: 65px; text-align: center; vertical-align: middle;
-  border-block-start: 1px solid #b9ded5;
-  background: #e0f9ef;
-  border-inline: 2px solid #159782;
 }
-.compare-matrix tbody td:last-child {background: #fff3ec; border-inline: 0; border-right: 1px solid #e7c7b8; border-top-color: #e7c7b8}
-.compare-matrix tbody tr:last-child th {border-block-end: 1px solid var(--compare-rule)}
-.compare-matrix tbody tr:last-child td {border-block-end: 2px solid #159782; border-radius: 0 0 12px 12px}
-.compare-matrix tbody tr:last-child td:last-child {border-block-end: 1px solid #e7c7b8}
+.compare-matrix tbody td:nth-child(2) {background: var(--compare-plan-fill)}
+.compare-matrix tbody td:last-child {border-right: 1px solid var(--compare-rule)}
+.compare-matrix tbody tr > :is(:first-child,:last-child) {background: white}
+.compare-matrix tbody tr:nth-child(even) > :is(:first-child,:last-child) {background: var(--compare-stripe)}
+.compare-matrix tbody tr:first-child > :is(:first-child,:last-child) {border-top: 1px solid var(--compare-rule)}
+.compare-matrix tbody tr:last-child > :is(:first-child,:last-child) {border-bottom: 1px solid var(--compare-rule)}
+.compare-matrix tbody tr:first-child th {border-top-left-radius: 12px}
+.compare-matrix tbody tr:first-child td:last-child {border-top-right-radius: 12px}
+.compare-matrix tbody tr:last-child th {border-bottom-left-radius: 12px}
+.compare-matrix tbody tr:last-child td:last-child {border-bottom-right-radius: 12px}
+.compare-matrix tbody tr:last-child td:nth-child(2) {border-radius: 0 0 12px 12px; box-shadow: 0 6px var(--compare-plan-fill)}
 .compare-check, .compare-cross {
   display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
   width: 33px; height: 33px; border-radius: 50%;
-  border: 2px solid currentColor; color: var(--compare-teal);
+  color: white; background: #07534e;
   position: relative;
 }
 .compare-check::before {content: ''; width: 13px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg)}
-.compare-cross {color: var(--compare-coral)}
+.compare-matrix td:last-child :is(.compare-check,.compare-cross) {background: #505d69}
 .compare-cross::before, .compare-cross::after {content: ''; width: 15px; height: 2px; background: currentColor; border-radius: 2px; position: absolute; transform: rotate(45deg)}
 .compare-cross::after {transform: rotate(-45deg)}
 .compare-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
@@ -376,7 +380,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .compare-matrix th.compare-plan, .compare-matrix th.compare-generator {padding: 12px 1px 10px; border-radius: 10px 10px 0 0}
   .compare-book {width: 26px; height: 29px; font-size: 15px; margin-bottom: 8px}
   .compare-generator svg {width: 36px; height: 30px; margin-bottom: 8px}
-  .compare-matrix tbody .compare-feature {padding: 6px 8px 6px 0}
+  .compare-matrix tbody .compare-feature {padding: 6px 7px}
   .compare-matrix summary {gap: 5px}
   .compare-matrix summary::after {width: 17px; height: 17px; font-size: 14px}
   .compare-matrix tbody td {height: 62px}
@@ -388,8 +392,9 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .compare-matrix thead th {font-size: 14px}
 }
 @media (forced-colors: active) {
+  .compare-check,.compare-cross {border: 2px solid CanvasText; color: CanvasText}
   .compare-cross::before,.compare-cross::after {background: CanvasText}
-  .compare-matrix thead th {outline: 1px solid CanvasText}
+  .compare-matrix th,.compare-matrix td {outline: 1px solid CanvasText}
 }
 
 #house-tour {
