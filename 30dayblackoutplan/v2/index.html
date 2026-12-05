@@ -253,6 +253,145 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 .reader-controls button:disabled{opacity:.48;cursor:default}
 @media(max-height:530px){.reader-photo{height:108px}.reader-copy,.reader-heading{padding-top:10px}.reader-controls{padding-block:10px}}
 
+.plan-compare {
+  --compare-ink: #112945;
+  --compare-teal: #007666;
+  --compare-coral: #ad442b;
+  --compare-rule: #b9c6c6;
+  color: var(--compare-ink);
+  background: #fffdf8;
+  border: 1px solid #e4dacc;
+  border-radius: 24px;
+  padding: clamp(22px, 3.3vw, 50px);
+  margin-top: clamp(36px, 4.2vw, 64px);
+}
+.compare-heading h2 {
+  max-width: 21ch;
+  font-size: clamp(34px, 3.75vw, 58px);
+  line-height: 1.01;
+  text-wrap: pretty;
+}
+.compare-heading h2 span {color: #006f64; display: block}
+.compare-heading p {
+  max-width: 54ch;
+  margin-top: 14px;
+  font-size: clamp(17px, 1.47vw, 22px);
+  line-height: 1.4;
+}
+.compare-matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: clamp(23px, 3vw, 39px);
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.2;
+}
+.compare-label-col {width: 48%}
+.compare-matrix th, .compare-matrix td {padding: 0}
+.compare-matrix thead th {font: 800 clamp(16px, 1.6vw, 23px)/1.1 Archivo, Arial, sans-serif; letter-spacing: -.035em}
+.compare-matrix thead .compare-feature {
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0 14px 15px 0;
+  color: #435265;
+  font: 700 clamp(14px, 1.15vw, 18px)/1.24 DM, Arial, sans-serif;
+  letter-spacing: 0;
+}
+.compare-matrix th.compare-plan, .compare-matrix th.compare-generator {
+  vertical-align: bottom;
+  padding: 16px 4px 15px;
+  border-radius: 14px 14px 0 0;
+}
+.compare-matrix th.compare-plan {background: #58dec6; border: 2px solid #159782; border-bottom: 0}
+.compare-matrix th.compare-generator {background: #ffab8c; border-right: 1px solid #e48c6e}
+.compare-plan > span:not(.compare-book), .compare-generator > span {display:block}
+.compare-book {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 38px;
+  margin: 1px auto 10px;
+  border: 2px solid var(--compare-ink);
+  border-right-width: 4px;
+  border-radius: 2px 4px 4px 2px;
+  background: var(--compare-ink);
+  color: #82f4dc;
+  font: 800 19px/1 Archivo, Arial, sans-serif;
+  box-shadow: inset 2px 0 var(--compare-ink), inset 3px 0 #77dfcb, 2px 2px #e9fff6, 3px 3px var(--compare-ink);
+  transform: rotate(-8deg);
+}
+.compare-generator svg {display: block; margin: 0 auto 10px; height: 40px; width: 47px}
+.compare-matrix tbody .compare-feature {
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: -.022em;
+  padding: 12px 17px 12px 0;
+  border-block-start: 1px solid var(--compare-rule);
+}
+.compare-matrix summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; min-height: 44px;
+  list-style: none; cursor: pointer;
+}
+.compare-matrix summary::-webkit-details-marker {display: none}
+.compare-matrix summary::after {
+  content: '+';
+  display: grid; place-items: center; flex: none;
+  width: 23px; height: 23px;
+  border-radius: 50%; border: 1px solid #9ba9b0;
+  font: 600 18px/1 DM, Arial, sans-serif; color: #27435b;
+}
+.compare-matrix details[open] summary::after {content: '−'}
+.compare-matrix summary:focus-visible {outline: 3px solid #145bb4; outline-offset: 3px; border-radius: 3px}
+.compare-matrix summary:hover {color: #006f64}
+.compare-matrix details p {font: 400 clamp(15px, 1.15vw, 17px)/1.45 DM, Arial, sans-serif; letter-spacing: 0; padding: 8px 0 3px}
+.compare-matrix details b {display: block; color: #00685b; margin-bottom: 4px}
+.compare-matrix tbody td {
+  height: 65px; text-align: center; vertical-align: middle;
+  border-block-start: 1px solid #b9ded5;
+  background: #e0f9ef;
+  border-inline: 2px solid #159782;
+}
+.compare-matrix tbody td:last-child {background: #fff3ec; border-inline: 0; border-right: 1px solid #e7c7b8; border-top-color: #e7c7b8}
+.compare-matrix tbody tr:last-child th {border-block-end: 1px solid var(--compare-rule)}
+.compare-matrix tbody tr:last-child td {border-block-end: 2px solid #159782; border-radius: 0 0 12px 12px}
+.compare-matrix tbody tr:last-child td:last-child {border-block-end: 1px solid #e7c7b8}
+.compare-check, .compare-cross {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 33px; height: 33px; border-radius: 50%;
+  border: 2px solid currentColor; color: var(--compare-teal);
+  position: relative;
+}
+.compare-check::before {content: ''; width: 13px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg)}
+.compare-cross {color: var(--compare-coral)}
+.compare-cross::before, .compare-cross::after {content: ''; width: 15px; height: 2px; background: currentColor; border-radius: 2px; position: absolute; transform: rotate(45deg)}
+.compare-cross::after {transform: rotate(-45deg)}
+.compare-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media (max-width: 625px) {
+  .plan-compare {padding: 24px 14px 19px; border-radius: 17px}
+  .compare-heading h2 {font-size: clamp(29px, 7.8vw, 40px); line-height: 1.04}
+  .compare-heading p {line-height: 1.38; font-size: 16px; margin-top: 11px}
+  .compare-matrix {font-size: 16px}
+  .compare-label-col {width: 47%}
+  .compare-matrix thead th {font-size: 15px}
+  .compare-matrix th.compare-plan, .compare-matrix th.compare-generator {padding: 12px 1px 10px; border-radius: 10px 10px 0 0}
+  .compare-book {width: 26px; height: 29px; font-size: 15px; margin-bottom: 8px}
+  .compare-generator svg {width: 36px; height: 30px; margin-bottom: 8px}
+  .compare-matrix tbody .compare-feature {padding: 6px 8px 6px 0}
+  .compare-matrix summary {gap: 5px}
+  .compare-matrix summary::after {width: 17px; height: 17px; font-size: 14px}
+  .compare-matrix tbody td {height: 62px}
+  .compare-check,.compare-cross {width: 27px; height: 27px}
+}
+@media (max-width: 355px) {
+  .plan-compare {padding-inline: 10px}
+  .compare-label-col {width: 45%}
+  .compare-matrix thead th {font-size: 14px}
+}
+@media (forced-colors: active) {
+  .compare-cross::before,.compare-cross::after {background: CanvasText}
+  .compare-matrix thead th {outline: 1px solid CanvasText}
+}
+
 #house-tour {
   --ht-cobalt: #1648be;
   --ht-sun: #ffdc38;
@@ -588,6 +727,63 @@ body:has(#lesson-reader[open]) {overflow:hidden}
     </div>
   </article>
 </dialog>
+
+<section id="compare" class="plan-compare" aria-labelledby="compare-heading">
+  <header class="compare-heading">
+    <h2 id="compare-heading">What does the plan add <span>to your generator?</span></h2>
+    <p>Both setups give you backup power. Here’s what three lessons help you put in place at home.</p>
+  </header>
+  <table class="compare-matrix" aria-labelledby="compare-heading">
+    <colgroup><col class="compare-label-col"><col><col></colgroup>
+    <thead>
+      <tr>
+        <th scope="col" class="compare-feature">What’s ready?</th>
+        <th scope="col" class="compare-plan">
+          <span class="compare-book" aria-hidden="true">30</span>
+          <span>Generator</span> <span>+ plan</span>
+        </th>
+        <th scope="col" class="compare-generator">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="9" width="48" height="26" rx="4"/><path d="M16 9V6a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3M9 35v2m36-2v2M31 17h12m-12 5h12m-12 5h7"/><circle cx="16" cy="22" r="7"/><path d="m17 18-3 4h4l-3 5"/></svg>
+          <span>Generator</span> <span>alone</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="compare-feature">Backup electricity</th>
+        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Yes, from your generator</span></td>
+        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Yes, from your generator</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="compare-feature">
+          <details><summary>Three days of drinking water</summary>
+            <p><b>Day 01 · Water Reserve</b> Count the jugs your household needs, then give them a spot on a sturdy shelf.</p>
+          </details>
+        </th>
+        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Covered in Day 01</span></td>
+        <td><span class="compare-cross" aria-hidden="true"></span><span class="compare-sr">Requires separate preparation</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="compare-feature">
+          <details><summary>A map to your water shutoff</summary>
+            <p><b>Day 05 · Utility Shut-Offs &amp; Map</b> Mark the wall beside the shutoff and post a card that shows everyone where to find it.</p>
+          </details>
+        </th>
+        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Covered in Day 05</span></td>
+        <td><span class="compare-cross" aria-hidden="true"></span><span class="compare-sr">Requires separate preparation</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="compare-feature">
+          <details><summary>A family check-in plan</summary>
+            <p><b>Day 29 · Family &amp; Neighbor Check-Ins</b> Pick who checks on Mom, when they’ll call, and who follows up if she misses the call. Try it with a test text.</p>
+          </details>
+        </th>
+        <td><span class="compare-check" aria-hidden="true"></span><span class="compare-sr">Covered in Day 29</span></td>
+        <td><span class="compare-cross" aria-hidden="true"></span><span class="compare-sr">Requires separate preparation</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
 <section class="reviews" id="reviews"><div class="review-head"><div><h2>Customer reviews</h2></div><div class="navs"><button type="button" aria-label="Previous reviews" id="rev-prev">‹</button><button type="button" aria-label="Next reviews" id="rev-next">›</button></div></div><p class="fine">Fictional reviews for this mockup.</p><div class="review-track" id="review-track" aria-label="Sample review storyboards"><button class="review" data-story="review0" data-title="Dana · The shutoff" data-quote="I knew which valve it was. The surprise was finding out nobody else in my house did. Now my daughter can walk straight to it." aria-label="Open fictional review storyboard, Dana · The shutoff"><img data-pic="review0" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“My daughter can find it now.”</span><b>Dana · The shutoff</b></button><button class="review" data-story="review1" data-title="Peter · Water reserve" data-quote="We had a few jugs tucked away. When I counted them for the whole family, I finally knew how long they would last." aria-label="Open fictional review storyboard, Peter · Water reserve"><img data-pic="review1" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“I finally counted the jugs.”</span><b>Peter · Water reserve</b></button><button class="review" data-story="review2" data-title="Ruth · Check-ins" data-quote="Both my kids assumed the other one would call. Now we have one person who makes the first call and a neighbor who knows the plan." aria-label="Open fictional review storyboard, Ruth · Check-ins"><img data-pic="review2" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We picked who calls first.”</span><b>Ruth · Check-ins</b></button><button class="review" data-story="review3" data-title="Marco · Dinner drill" data-quote="We had plenty of food. What we couldn’t find was the can opener. The practice dinner caught that on an ordinary Tuesday." aria-label="Open fictional review storyboard, Marco · Dinner drill"><img data-pic="review3" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We found the missing opener.”</span><b>Marco · Dinner drill</b></button></div></section>
 </div><aside class="aside" aria-label="30 Day Blackout Plan offer">
