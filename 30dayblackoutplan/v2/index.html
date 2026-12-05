@@ -397,6 +397,73 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .compare-matrix th,.compare-matrix td {outline: 1px solid CanvasText}
 }
 
+.pocket-section {
+  --pocket-ink: #142441;
+  margin-top: clamp(38px, 4.5vw, 72px);
+  color: var(--pocket-ink);
+}
+.pocket-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2vw, 28px);
+  font-size: clamp(34px, 3.6vw, 55px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-wrap: initial;
+}
+.pocket-heading em {display: block; color: #2643a3; font-style: normal}
+.pocket-count {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  min-width: 1em;
+  height: 1.03em;
+  padding: 0 .075em .035em 0;
+  background: #ffdc50;
+  color: var(--pocket-ink);
+  border: 2px solid var(--pocket-ink);
+  box-shadow: 3px 3px var(--pocket-ink);
+  border-radius: .14em;
+  transform: rotate(-3deg);
+  font-size: clamp(61px, 6.2vw, 88px);
+  line-height: .95;
+}
+.pocket-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(23px, 2.6vw, 36px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 20px);
+}
+.pocket-card {--tag: #40d9ba; --paper: #e9fbf4; border: 1px solid #97b9ae; border-radius: 15px; background: var(--paper); overflow: hidden; min-width: 0}
+.pocket-card:nth-child(2) {--tag: #ffab7e; --paper: #ffefe5; border-color: #d2b29d}
+.pocket-card:nth-child(3) {--tag: #b9c4ff; --paper: #eef0ff; border-color: #b5b9d5}
+.pocket-photo {position: relative; border-bottom: 5px solid var(--tag)}
+.pocket-photo img {height: auto; width: 100%; aspect-ratio: 1.45; object-fit: cover; object-position: center}
+.pocket-number {position: absolute; top: 10px; left: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--pocket-ink); background: var(--tag); border: 1.5px solid var(--pocket-ink); font: 800 21px/1 Archivo, Arial, sans-serif}
+.pocket-copy {padding: clamp(15px, 1.3vw, 21px)}
+.pocket-lesson {font-size: 14px; line-height: 1.3; color: #39495a; font-weight: 700}
+.pocket-copy h3 {margin-top: 9px; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.06; text-wrap: pretty}
+.pocket-copy > p:last-child {margin-top: 12px; font-size: 17px; line-height: 1.43; color: #26354a}
+@media (min-width: 626px) and (max-width: 1120px) {
+  .pocket-list {grid-template-columns: 1fr}
+  .pocket-card {display: grid; grid-template-columns: minmax(170px, 35%) 1fr}
+  .pocket-photo {border-bottom: 0; border-right: 5px solid var(--tag)}
+  .pocket-photo img {height: 100%; max-height: 225px; aspect-ratio: auto}
+  .pocket-copy {align-self: center; padding: 20px}
+  .pocket-copy h3 {font-size: 30px}
+}
+@media (max-width: 625px) {
+  .pocket-heading {gap: 13px; font-size: clamp(26px, 6.6vw, 37px); line-height: 1.03}
+  .pocket-count {font-size: clamp(44px, 11vw, 60px)}
+  .pocket-list {display: grid; grid-template-columns: 1fr; gap: 18px}
+  .pocket-photo img {aspect-ratio: 2.05}
+  .pocket-copy {padding: 15px 18px 18px}
+  .pocket-copy h3 {font-size: 27px; margin-top: 6px}
+  .pocket-copy > p:last-child {margin-top: 8px}
+}
+
 #house-tour {
   --ht-cobalt: #1648be;
   --ht-sun: #ffdc38;
@@ -790,6 +857,45 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </table>
 </section>
 
+<section class="pocket-section" id="listicle" aria-labelledby="pocket-heading">
+  <h2 class="pocket-heading" id="pocket-heading"><span class="pocket-count">3</span> <span>Blackout backups <em>that fit in your pocket.</em></span></h2>
+  <ol class="pocket-list" role="list">
+    <li class="pocket-card">
+      <div class="pocket-photo">
+        <img data-pic="pocket-cash" width="667" height="563" alt="Hands counting small bills beside a laptop.">
+        <span class="pocket-number" aria-hidden="true">1</span>
+      </div>
+      <div class="pocket-copy">
+        <p class="pocket-lesson">Day 23 · Cash &amp; documents</p>
+        <h3>A few small bills</h3>
+        <p>You’re at the register with groceries when someone tapes up a “Cash only” sign. Set aside small bills for one trip like that.</p>
+      </div>
+    </li>
+    <li class="pocket-card">
+      <div class="pocket-photo">
+        <img data-pic="pocket-meds" width="667" height="563" alt="A folded paper medication card slides into a leather wallet.">
+        <span class="pocket-number" aria-hidden="true">2</span>
+      </div>
+      <div class="pocket-copy">
+        <p class="pocket-lesson">Day 02 · Medication plan</p>
+        <h3>Your meds on one card</h3>
+        <p>The pharmacist asks, “What dose do you take?” With the names and doses from your labels on a wallet card, you can answer even if your phone is dead.</p>
+      </div>
+    </li>
+    <li class="pocket-card">
+      <div class="pocket-photo">
+        <img data-pic="pocket-maps" width="667" height="563" alt="A couple traces a route together on a paper street map.">
+        <span class="pocket-number" aria-hidden="true">3</span>
+      </div>
+      <div class="pocket-copy">
+        <p class="pocket-lesson">Day 19 · Offline maps</p>
+        <h3>Two routes on paper</h3>
+        <p>Circle your family’s meeting spot and trace two ways there. Hand the map to someone else. Can they find the last turn without your phone?</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
 <section class="reviews" id="reviews"><div class="review-head"><div><h2>Customer reviews</h2></div><div class="navs"><button type="button" aria-label="Previous reviews" id="rev-prev">‹</button><button type="button" aria-label="Next reviews" id="rev-next">›</button></div></div><p class="fine">Fictional reviews for this mockup.</p><div class="review-track" id="review-track" aria-label="Sample review storyboards"><button class="review" data-story="review0" data-title="Dana · The shutoff" data-quote="I knew which valve it was. The surprise was finding out nobody else in my house did. Now my daughter can walk straight to it." aria-label="Open fictional review storyboard, Dana · The shutoff"><img data-pic="review0" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“My daughter can find it now.”</span><b>Dana · The shutoff</b></button><button class="review" data-story="review1" data-title="Peter · Water reserve" data-quote="We had a few jugs tucked away. When I counted them for the whole family, I finally knew how long they would last." aria-label="Open fictional review storyboard, Peter · Water reserve"><img data-pic="review1" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“I finally counted the jugs.”</span><b>Peter · Water reserve</b></button><button class="review" data-story="review2" data-title="Ruth · Check-ins" data-quote="Both my kids assumed the other one would call. Now we have one person who makes the first call and a neighbor who knows the plan." aria-label="Open fictional review storyboard, Ruth · Check-ins"><img data-pic="review2" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We picked who calls first.”</span><b>Ruth · Check-ins</b></button><button class="review" data-story="review3" data-title="Marco · Dinner drill" data-quote="We had plenty of food. What we couldn’t find was the can opener. The practice dinner caught that on an ordinary Tuesday." aria-label="Open fictional review storyboard, Marco · Dinner drill"><img data-pic="review3" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We found the missing opener.”</span><b>Marco · Dinner drill</b></button></div></section>
 </div><aside class="aside" aria-label="30 Day Blackout Plan offer">
   <div class="sticky-card">
@@ -844,7 +950,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </article>
 </section></main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
