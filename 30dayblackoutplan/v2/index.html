@@ -552,10 +552,74 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 @media (max-height: 290px) { .ht-stage { position: relative; } }
 
 .story-second .program{margin-top:0}
+.press-community {
+  padding: clamp(26px, 3.4vw, 48px) clamp(17px, 3.2vw, 48px) clamp(24px, 3.6vw, 52px);
+  color: #291b2a;
+  background: #fffaf3;
+  border-bottom: 1px solid #eadad2;
+}
+.press-band {max-width: 965px; margin: 0 auto; text-align: center}
+.press-heading {display: flex; align-items: center; justify-content: center; gap: 20px}
+.press-heading::before, .press-heading::after {content: ''; width: clamp(45px, 7vw, 96px); height: 1px; background: #d4c4b8}
+.press-heading h2 {font: 800 clamp(28px, 2.8vw, 41px)/1.05 Archivo, Arial, sans-serif; letter-spacing: -.045em; margin: 0}
+.press-band #press-note {margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: #685d58}
+.press-marks {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center; justify-items: center; gap: clamp(20px, 3.1vw, 44px);
+  max-width: 865px; margin: clamp(20px, 2.3vw, 32px) auto 0; padding: 0;
+  list-style: none;
+}
+.press-marks li {display: flex; align-items: center; justify-content: center; width: 100%; height: 55px}
+.press-marks img {display: block; object-fit: contain; width: 100%; max-height: 52px}
+.community-band {max-width: 1000px; margin: clamp(24px, 2.5vw, 36px) auto 0; text-align: center}
+.community-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3em;
+  background: #b63325; color: #fff; padding: 16px 30px;
+  border-radius: 9px; box-shadow: 0 3px #7f261c; text-decoration: none;
+  font: 700 clamp(17px, 1.45vw, 21px)/1.22 DM, Arial, sans-serif;
+}
+.community-action:hover {background: #97291e}
+.community-action:focus-visible {outline: 3px solid #173b70; outline-offset: 5px}
+.community-action span {white-space: nowrap}
+.community-photo {
+  display: block; width: 100%; height: auto;
+  margin: clamp(23px, 2.1vw, 31px) auto 0; border-radius: 16px;
+}
+@media (max-width: 650px) {
+  .press-community {padding: 24px 17px 22px}
+  .press-marks {grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px; gap: 15px 24px; padding: 0 5px; margin-top: 20px}
+  .press-marks li {height: 40px}
+  .press-marks img {max-width: 155px; max-height: 39px}
+  .press-heading {gap: 14px}
+  .press-band #press-note {font-size: 13px}
+  .community-band {margin-top: 21px}
+  .community-action {padding: 14px 23px; min-height: 49px}
+  .community-photo {border-radius: 10px; margin-top: 21px}
+}
+
 </style></head><body><main>
 <section class="hero" id="hero"><div class="shell"><h1><span class="break1">Your generator</span> <em>will not save you</em><br class="deskbreak"><span class="break2">during a blackout.</span></h1>
 <div class="video-block"><button type="button" class="main-video" data-story="hero" aria-label="Watch the opening video storyboard"><img data-pic="hero" alt="A homeowner catches water coming through the ceiling while the generator runs outside."><span class="hero-play"><i class="play" aria-hidden="true"></i>Watch video</span></button>
 <div class="quote"><div><span class="eyebrow">From the video</span><blockquote>“As a firefighter, I kept hearing the same two sounds on winter calls. A generator humming outside. Water hitting the kitchen floor.”</blockquote></div><img data-pic="portrait" alt="Jack Mercer"></div></div></div></section>
+<div class="press-community">
+  <section id="press" class="press-band" aria-labelledby="press-heading" aria-describedby="press-note">
+    <div class="press-heading">
+      <h2 id="press-heading">As Seen In</h2>
+    </div>
+    <p id="press-note">Mockup only · Example media placements</p>
+    <ul class="press-marks" aria-label="Example publications">
+      <li><img data-pic="press-this-old-house" width="720" height="155" alt="This Old House"></li>
+      <li><img data-pic="press-popular-mechanics" width="720" height="173" alt="Popular Mechanics"></li>
+      <li><img data-pic="press-family-handyman" width="720" height="159" alt="Family Handyman"></li>
+      <li><img data-pic="press-firehouse" width="720" height="171" alt="Firehouse"></li>
+    </ul>
+  </section>
+  <div id="community" class="community-band">
+    <a class="community-action" href="#offer">Get my household ready <span>· $27</span></a>
+    <img class="community-photo" data-pic="community-neighbors" width="1600" height="800" alt="A group of neighbors gathers around a table to practice household blackout preparation.">
+  </div>
+</div>
+
 <section class="bio" id="jack"><div class="shell"><div class="bio-inner"><figure class="cover"><img data-pic="magazine" alt="Fictional FIREFIGHTER magazine cover featuring Jack Mercer."><figcaption class="fine">Mock cover. Jack and his story are fictional.</figcaption></figure>
 <div class="bio-txt"><header><span class="eyebrow">Meet your guide</span><h2>Hi, I’m Jack Mercer.</h2><p class="role">58 · Retired firefighter · 27 years on the job</p></header><div class="bio-copy"><p>My wife called the station one winter night. Our generator had kicked on. Water was coming through the kitchen ceiling. “Jack, I see three pipes. Which one is the shutoff?”</p><p>I’d spent years answering other families’ calls. I’d never shown my own family where that valve was.</p><p>After my shift, my daughter and I marked the spot. Then I let her lead me back to it. <strong>Could someone in your house do that if you weren’t home?</strong></p></div></div></div></div></section>
 <div class="story-bg"><div class="shell story-grid"><div class="story-main">
@@ -910,7 +974,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </article>
 </section></main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-generator":"assets/compare-generator-10882f25.webp","compare-plan":"assets/compare-plan-07fd331e.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-generator":"assets/compare-generator-10882f25.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
