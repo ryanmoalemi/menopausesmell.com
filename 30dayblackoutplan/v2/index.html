@@ -430,137 +430,14 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .pocket-copy > p:last-child {margin-top: 8px}
 }
 
-#house-tour {
-  --ht-cobalt: #1648be;
-  --ht-sun: #ffdc38;
-  --ht-cream: #fffaf0;
-  --ht-ink: #101f3f;
-  position: relative;
-  isolation: isolate;
-  color: var(--ht-cream);
-  background: radial-gradient(ellipse at 19% 32%, #2764df 0%, var(--ht-cobalt) 48%, #123da0 100%);
-}
-#house-tour::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  opacity: .045;
-  mix-blend-mode: luminosity;
-  background-image: var(--ht-backdrop);
-  background-position: center;
-  background-size: cover;
-}
-.ht-wrap { width: min(1320px, calc(100% - 96px)); margin-inline: auto; padding-block: clamp(49px, 6.3vw, 91px); }
-.ht-head { max-width: 880px; margin-bottom: clamp(27px, 3.3vw, 47px); }
-.ht-head h2 { font-size: clamp(42px, 4.8vw, 76px); line-height: 1.02; letter-spacing: -.052em; }
-.ht-head h2 span { color: var(--ht-sun); }
-.ht-head p { color: #fff; margin: 15px 0 0; font-size: clamp(16px, 1.5vw, 21px); line-height: 1.45; }
-.ht-route { display: grid; grid-template-columns: minmax(0, 1.82fr) minmax(270px, .94fr); gap: clamp(23px, 3.25vw, 52px); align-items: start; }
-.ht-stage {
-  position: sticky;
-  top: 14px;
-  z-index: 2;
-  overflow: hidden;
-  border: 3px solid #111e42;
-  border-radius: 18px;
-  background: #183f9d;
-  box-shadow: 5px 6px 0 #102c76;
-}
-.ht-strip, .ht-location { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-inline: clamp(14px, 2vw, 25px); }
-.ht-strip { min-height: 43px; background: #102c75; border-bottom: 2px solid #111e42; }
-.ht-progress { color: #f1f5ff; font-size: 14px; }
-.ht-count { color: var(--ht-cream); font-size: 14px; margin-left: 4px; letter-spacing: .035em; font-variant-numeric: tabular-nums; }
-.ht-skip { display: inline-flex; align-items: center; gap: 7px; padding-block: 7px; min-height: 40px; color: var(--ht-sun); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.ht-skip span { text-decoration: none; }
-.ht-art { position: relative; width: min(100%, max(180px, calc((100vh - 140px) * 1.33333))); width: min(100%, max(180px, calc((100svh - 140px) * 1.33333))); margin-inline: auto; aspect-ratio: 4 / 3; }
-.ht-art > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.ht-pins { position: absolute; inset: 0; }
-.ht-pin {
-  --ht-dot: clamp(24px, 2.05vw, 32px);
-  display: grid;
-  place-items: center;
-  position: absolute;
-  left: var(--pin-x);
-  top: var(--pin-y);
-  width: max(36px, var(--ht-dot));
-  height: max(36px, var(--ht-dot));
-  padding: 0;
-  transform: translate(-50%, -50%);
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.ht-pin > span { display: grid; place-items: center; width: var(--ht-dot); height: var(--ht-dot); border: 2px solid #fff9e9; border-radius: 50%; background: #102952; color: #fff; box-shadow: 0 1px 5px #000a; font-size: clamp(13px, 1.1vw, 16px); font-weight: 800; line-height: 1; }
-.ht-pin[aria-current="step"] { z-index: 1; }
-.ht-pin[aria-current="step"] > span { color: #111d3a; background: var(--ht-sun); border-color: var(--ht-sun); box-shadow: 0 0 0 3px #111d3a, 0 0 0 5px var(--ht-sun), 0 3px 10px #0009; }
-.ht-location { min-height: 61px; border-top: 2px solid #111e42; background: #102c75; }
-.ht-label { font: 700 clamp(17px, 1.55vw, 24px)/1.15 Archivo, Arial, sans-serif; letter-spacing: -.025em; }
-.ht-controls { display: flex; align-items: center; gap: 8px; }
-.ht-controls button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1.5px solid #96baff; border-radius: 50%; background: #2355bc; color: var(--ht-cream); font-size: 23px; line-height: 1; }
-.ht-controls button:disabled { opacity: .3; cursor: default; }
-#house-tour :is(button, a):focus-visible { outline: 3px dashed #fff9e7; outline-offset: 2px; }
-.ht-cards { display: grid; padding-bottom: var(--ht-tail, 0px); gap: clamp(11px, 1.2vw, 19px); }
-.ht-card { position: relative; padding: clamp(22px, 2vw, 31px); color: var(--ht-ink); background: var(--ht-cream); border: 2px solid #102c70; border-radius: 15px; }
-.ht-card.is-current { border-color: var(--ht-sun); box-shadow: 0 0 0 2px var(--ht-sun), 4px 5px 0 #102c76; background: #fffdf4; }
-.ht-meta { display: inline-block; padding: 4px 8px; border-radius: 4px; margin: 0 0 12px; color: var(--ht-ink); background: #ffdf4c; font-size: 14px; font-weight: 700; line-height: 1.25; }
-.ht-meta span { padding-inline: 2px; }
-.ht-card h3 { margin: 0; font-size: clamp(24px, 2.25vw, 35px); line-height: 1.05; letter-spacing: -.037em; }
-.ht-card h3 + p { margin: 10px 0 0; font-size: clamp(16px, 1.22vw, 19px); line-height: 1.4; color: #28354f; }
-@media (hover: hover) {
-  .ht-pin:hover > span { background: var(--ht-sun); color: #17282d; }
-  .ht-controls button:enabled:hover { border-color: var(--ht-sun); }
-  .ht-skip:hover { color: white; }
-}
-@media (max-width: 825px) {
-  .ht-wrap { width: min(100% - 32px, 620px); padding-block: 44px; }
-  .ht-head { margin-bottom: 23px; }
-  .ht-head h2 { font-size: clamp(36px, 7.75vw, 55px); }
-  .ht-head p { margin-top: 10px; }
-  .ht-route { display: block; }
-  .ht-stage { top: 0; border-radius: 13px; box-shadow: 0 5px 0 #0d2a75; }
-  .ht-strip, .ht-location { padding-inline: 13px; }
-  .ht-strip { min-height: 35px; }
-  .ht-skip { min-height: 35px; padding: 5px 0; }
-  .ht-art { width: min(100%, 58.65vh); width: min(100%, 58.65svh); }
-  .ht-location { min-height: 44px; }
-  .ht-controls { gap: 6px; }
-  .ht-controls button { width: 35px; height: 35px; font-size: 21px; }
-  .ht-cards { padding-top: 12px; gap: 10px; }
-  .ht-card { padding: 18px 20px 20px; border-radius: 12px; }
-  .ht-card h3 { font-size: clamp(23px, 4.75vw, 32px); }
-  .ht-meta { font-size: 13px; margin-bottom: 7px; }
-  .ht-card h3 + p { margin-top: 8px; }
-  .ht-pin { --ht-dot: 22px; width: 30px; height: 30px; }
-  .ht-pin > span { font-size: 12px; }
-  .ht-pin[aria-current="step"] > span { box-shadow: 0 0 0 2px #111d3a, 0 0 0 4px var(--ht-sun), 0 2px 5px #0009; }
-}
-@media (max-height: 450px) and (max-width: 825px) {
-  .ht-art { width: min(100%, 62vh); width: min(100%, 62svh); }
-  .ht-strip, .ht-skip { min-height: 30px; }
-  .ht-location { min-height: 34px; }
-  .ht-controls button { width: 30px; height: 28px; }
-  .ht-pin { --ht-dot: 17px; width: 21px; height: 21px; }
-  .ht-pin > span { font-size: 10px; }
-}
-@media (max-width: 360px) {
-  .ht-wrap { width: calc(100% - 24px); }
-  .ht-card { padding: 15px 16px 17px; }
-}
-@media (max-height: 290px) { .ht-stage { position: relative; } }
-
 .story-second .program{margin-top:0}
-.press-community {
-  padding: clamp(26px, 3.4vw, 48px) clamp(17px, 3.2vw, 48px) clamp(24px, 3.6vw, 52px);
-  color: #291b2a;
-  background: #fffaf3;
-  border-bottom: 1px solid #eadad2;
+.press-band {
+  padding: clamp(28px, 3.4vw, 50px) max(17px, 4vw) clamp(34px, 4vw, 58px);
+  background: #fffaf3; color: #291b2a; text-align: center;
+  border-top: 1px solid #eadad2;
 }
-.press-band {max-width: 965px; margin: 0 auto; text-align: center}
 .press-heading {display: flex; align-items: center; justify-content: center; gap: 20px}
-.press-heading::before, .press-heading::after {content: ''; width: clamp(45px, 7vw, 96px); height: 1px; background: #d4c4b8}
+.press-heading::before,.press-heading::after {content: ''; width: clamp(45px, 7vw, 96px); height: 1px; background: #d4c4b8}
 .press-heading h2 {font: 800 clamp(28px, 2.8vw, 41px)/1.05 Archivo, Arial, sans-serif; letter-spacing: -.045em; margin: 0}
 .press-band #press-note {margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: #685d58}
 .press-marks {
@@ -571,83 +448,138 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 }
 .press-marks li {display: flex; align-items: center; justify-content: center; width: 100%; height: 55px}
 .press-marks img {display: block; object-fit: contain; width: 100%; max-height: 52px}
-.community-band {max-width: 1000px; margin: clamp(24px, 2.5vw, 36px) auto 0; text-align: center}
-.community-action {
-  display: inline-flex; align-items: center; justify-content: center; gap: .3em;
-  background: #b63325; color: #fff; padding: 16px 30px;
-  border-radius: 9px; box-shadow: 0 3px #7f261c; text-decoration: none;
-  font: 700 clamp(17px, 1.45vw, 21px)/1.22 DM, Arial, sans-serif;
+.community-band {
+  padding: clamp(26px, 3.5vw, 50px) max(17px, 4vw) clamp(30px, 4vw, 56px);
+  background: #fff; text-align: center;
 }
+.community-band #community-note {margin: 0 0 10px; font: 600 14px/1.35 DM,Arial,sans-serif; color: #62575a}
+.community-action {
+  display: inline-block; max-width: 100%;
+  padding: 17px clamp(24px, 2.3vw, 36px);
+  border-radius: 8px; background: #b63325; color: #fff; box-shadow: 0 3px #7f261c;
+  text-decoration: none; font: 700 clamp(18px, 1.8vw, 25px)/1.24 DM,Arial,sans-serif; letter-spacing: -.02em;
+}
+.community-action strong {font-weight: 700}
 .community-action:hover {background: #97291e}
 .community-action:focus-visible {outline: 3px solid #173b70; outline-offset: 5px}
-.community-action span {white-space: nowrap}
-.community-photo {
-  display: block; width: 100%; height: auto;
-  margin: clamp(23px, 2.1vw, 31px) auto 0; border-radius: 16px;
-}
+.community-photo {display: block; width: min(100%, 1000px); height: auto; margin: 20px auto 0; border-radius: 14px}
 @media (max-width: 650px) {
-  .press-community {padding: 24px 17px 22px}
+  .press-band {padding: 25px 17px 31px}
+  .press-heading {gap: 14px}
+  .press-band #press-note {font-size: 13px}
   .press-marks {grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px; gap: 15px 24px; padding: 0 5px; margin-top: 20px}
   .press-marks li {height: 40px}
   .press-marks img {max-width: 155px; max-height: 39px}
-  .press-heading {gap: 14px}
-  .press-band #press-note {font-size: 13px}
-  .community-band {margin-top: 21px}
-  .community-action {padding: 14px 23px; min-height: 49px}
-  .community-photo {border-radius: 10px; margin-top: 21px}
+  .community-band {padding: 25px 14px 28px}
+  .community-band #community-note {font-size: 13px}
+  .community-action {padding: 12px 16px; font-size: clamp(17px, 4.5vw, 21px)}
+  .community-action strong,.community-action span {display: block}
+  .community-action strong {font-size: 1.08em}
+  .community-photo {margin-top: 16px; border-radius: 10px}
+}
+
+.lesson-grid-solo {display:block; max-width:1060px}
+.lesson-grid-solo .story-main {width:100%}
+.review {background:white; color:#281322; border:1px solid #e1c6d6}
+.review img {aspect-ratio: 1.18; object-fit:cover; object-position:center 26%}
+.review .quote-over {position:static; display:block; padding:15px 15px 9px; color:#321d2c; background:transparent; font:400 16px/1.42 DM,Arial,sans-serif; letter-spacing:0}
+.review b {margin-top:auto; padding:0 15px 15px; color:#731542; font-size:14px}
+.closing-inner {width:min(100% - 42px,1040px); margin-inline:auto}
+.closing-head h2 {font:800 clamp(33px,4vw,55px)/1.03 Archivo,Arial,sans-serif; letter-spacing:-.05em; color:#182d46; text-wrap:pretty}
+.closing-head p {margin:12px 0 0; max-width:58ch; color:#40515e; line-height:1.45; font-size:clamp(17px,1.5vw,20px)}
+.closing-curriculum {padding:clamp(36px,5.3vw,74px) 0; background:#fff9ee; border-block:1px solid #e9dfce}
+.course-weeks {margin-top:25px; background:white; border:1px solid #c8cfc7; border-radius:16px; overflow:hidden}
+.course-week + .course-week {border-top:1px solid #d4ded8}
+.course-week > summary {
+  cursor:pointer; display:grid; grid-template-columns:86px 1fr 36px;
+  align-items:center; gap:20px; padding:13px 22px 13px 14px; min-height:88px;
+  list-style:none; color:#172f42;
+}
+.course-week summary::-webkit-details-marker,.faq-items summary::-webkit-details-marker {display:none}
+.course-week summary:hover,.course-week[open] > summary {background:#f2faf7}
+.course-week summary:focus-visible,.faq-items summary:focus-visible {outline:3px solid #18599c; outline-offset:-4px}
+.course-week summary img {width:86px; height:61px; object-fit:cover; border-radius:7px}
+.week-label {display:block; font:700 14px/1.3 DM,Arial,sans-serif; color:#2a655c; margin-bottom:4px}
+.week-title {font:800 clamp(19px,2vw,26px)/1.14 Archivo,Arial,sans-serif; letter-spacing:-.032em}
+.course-week summary::after,.faq-items summary::after {
+  content:'+'; display:grid; place-items:center; flex:none; width:30px; height:30px;
+  border:1px solid #94b4a9; border-radius:50%; color:#145345; font:600 22px/1 DM,Arial,sans-serif;
+}
+.course-week[open] > summary::after,.faq-items details[open] > summary::after {content:'−'}
+.course-week ol {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; list-style:none; padding:8px 23px 16px; margin:0}
+.course-week li {display:flex; align-items:baseline; gap:10px; padding:9px 0; color:#1e3948; border-bottom:1px solid #e5ece8; font:600 16px/1.35 DM,Arial,sans-serif}
+.course-week li span {font:700 14px/1.15 DM,Arial,sans-serif; color:#38685e; font-variant-numeric:tabular-nums; flex:none}
+.tools-included {margin:17px 0 0; font-size:16px; line-height:1.5; color:#364650}
+.tools-included strong {color:#233831; margin-right:5px}
+.closing-delivery {padding:clamp(35px,4.7vw,66px) 0; background:#e4f7f2; color:#123d3a}
+.delivery-steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,46px); list-style:none; padding:0; margin:26px 0 0}
+.delivery-step {
+  display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+  margin:0 0 12px; background:#0d5c53; color:#fff; font:800 19px/1 Archivo,Arial,sans-serif;
+}
+.delivery-steps h3 {font:800 clamp(22px,2.3vw,30px)/1.09 Archivo,Arial,sans-serif; letter-spacing:-.035em; text-wrap:pretty}
+.delivery-steps p {margin:8px 0 0; font-size:17px; line-height:1.47; color:#2a4743; max-width:35ch}
+.closing-checkout {background:linear-gradient(150deg,#f8fcfb,#e0f6ed 75%,#f6fbeb); border-top:1px solid #c6e2d9; padding:clamp(39px,5.3vw,74px) 0}
+.closing-checkout-inner {width:min(100% - 42px,1120px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(350px,.96fr); align-items:start; gap:clamp(30px,5vw,78px)}
+.closing-faq {min-width:0}
+.closing-faq .closing-head h2 {max-width:14ch}
+.faq-items {margin-top:23px; border-top:1px solid #bdcfc4}
+.faq-items details {border-bottom:1px solid #bdcfc4}
+.faq-items summary {display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:60px; padding:14px 1px; font:700 clamp(17px,1.6vw,20px)/1.31 DM,Arial,sans-serif; color:#152f30; list-style:none; cursor:pointer}
+.faq-items summary::after {width:25px; height:25px; font-size:19px}
+.faq-items details p {margin:0 0 15px; color:#344c49; font-size:17px; line-height:1.5; overflow-wrap:anywhere}
+.faq-items details a,.refund-contact a,.entire-guide {text-underline-offset:.16em; color:#0d6050}
+.closing-checkout .offer {background:none; padding:0; min-width:0; scroll-margin-top:15px}
+.closing-checkout .buy-box {width:100%; margin:0}
+.entire-guide {display:inline-block; font-size:15px; font-weight:700; margin-top:6px}
+.purchase-facts {margin:17px 0 9px; font:700 14px/1.5 DM,Arial,sans-serif; color:#334b41}
+.purchase-facts span {color:#687e70}
+.offer .purchase-facts + .offer-cta {margin:0}
+.payment-preview {display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:7px; row-gap:5px; margin:12px 0 18px}
+.card-badge {display:inline-flex; align-items:center; justify-content:center; height:24px; gap:4px; padding:2px 7px; background:white; border:1px solid #c3cfcb; border-radius:4px; font:700 12px/1 Arial,sans-serif; color:#161c25}
+.visa-badge {font:italic 800 14px/1 Arial,sans-serif; color:#142b82}
+.mc-badge i {display:inline-block;width:18px;height:12px;background:radial-gradient(circle at 34% 50%,#dc312a 0 43%,transparent 46%),radial-gradient(circle at 66% 50%,#eea927 0 43%,transparent 46%)}
+.payment-preview small {font:600 13px/1.35 DM,Arial,sans-serif; color:#52615c}
+.refund-box {background:#e9f6ee; border:1px solid #aacbb5; border-left:4px solid #237849; border-radius:10px; padding:16px 16px 14px; text-align:left}
+.refund-box h3 {font:800 clamp(21px,2vw,27px)/1.12 Archivo,Arial,sans-serif; letter-spacing:-.035em; color:#19492f; text-wrap:pretty}
+.refund-box p {font:400 16px/1.45 DM,Arial,sans-serif; color:#293f33; margin:8px 0 0}
+.refund-box .refund-contact {margin-top:11px; font-size:15px; font-weight:600}
+.refund-contact a {overflow-wrap:anywhere}
+@media (max-width:800px) {
+  .closing-checkout-inner {display:block; max-width:620px}
+  .closing-checkout .offer {margin:32px auto 0; max-width:520px}
+  .closing-faq .closing-head h2 {max-width:none}
+}
+@media (max-width:625px) {
+  .closing-inner,.closing-checkout-inner {width:calc(100% - 34px)}
+  .review .quote-over {font-size:16px; padding:12px 13px 8px; line-height:1.36}
+  .review b {padding:0 13px 14px}
+  .course-weeks {margin-top:20px}
+  .course-week > summary {grid-template-columns:55px 1fr 25px; gap:10px; padding:11px 9px; min-height:78px}
+  .course-week summary img {width:55px; height:55px}
+  .course-week summary::after {width:24px; height:24px; font-size:18px}
+  .week-label {font-size:13px; margin-bottom:3px}
+  .course-week ol {grid-template-columns:1fr; padding:4px 14px 12px}
+  .course-week li {font-size:16px}
+  .delivery-steps {grid-template-columns:1fr; gap:21px; margin-top:22px}
+  .delivery-steps li {display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px}
+  .delivery-step {width:32px; height:32px; font-size:17px; margin:0}
+  .delivery-steps p {max-width:none; margin-top:5px}
+  .faq-items {margin-top:17px}
+  .faq-items summary {padding:13px 0}
+  .closing-checkout .box-body {padding-inline:14px}
+  .refund-box {padding:13px}
 }
 
 </style></head><body><main>
 <section class="hero" id="hero"><div class="shell"><h1><span class="break1">Your generator</span> <em>will not save you</em><br class="deskbreak"><span class="break2">during a blackout.</span></h1>
 <div class="video-block"><button type="button" class="main-video" data-story="hero" aria-label="Watch the opening video storyboard"><img data-pic="hero" alt="A homeowner catches water coming through the ceiling while the generator runs outside."><span class="hero-play"><i class="play" aria-hidden="true"></i>Watch video</span></button>
 <div class="quote"><div><span class="eyebrow">From the video</span><blockquote>“As a firefighter, I kept hearing the same two sounds on winter calls. A generator humming outside. Water hitting the kitchen floor.”</blockquote></div><img data-pic="portrait" alt="Jack Mercer"></div></div></div></section>
-<div class="press-community">
-  <section id="press" class="press-band" aria-labelledby="press-heading" aria-describedby="press-note">
-    <div class="press-heading">
-      <h2 id="press-heading">As Seen In</h2>
-    </div>
-    <p id="press-note">Mockup only · Example media placements</p>
-    <ul class="press-marks" aria-label="Example publications">
-      <li><img data-pic="press-this-old-house" width="720" height="155" alt="This Old House"></li>
-      <li><img data-pic="press-popular-mechanics" width="720" height="173" alt="Popular Mechanics"></li>
-      <li><img data-pic="press-family-handyman" width="720" height="159" alt="Family Handyman"></li>
-      <li><img data-pic="press-firehouse" width="720" height="171" alt="Firehouse"></li>
-    </ul>
-  </section>
-  <div id="community" class="community-band">
-    <a class="community-action" href="#offer">Get my household ready <span>· $27</span></a>
-    <img class="community-photo" data-pic="community-neighbors" width="1600" height="800" alt="A group of neighbors gathers around a table to practice household blackout preparation.">
-  </div>
-</div>
-
 <section class="bio" id="jack"><div class="shell"><div class="bio-inner"><figure class="cover"><img data-pic="magazine" alt="Fictional FIREFIGHTER magazine cover featuring Jack Mercer."><figcaption class="fine">Mock cover. Jack and his story are fictional.</figcaption></figure>
 <div class="bio-txt"><header><span class="eyebrow">Meet your guide</span><h2>Hi, I’m Jack Mercer.</h2><p class="role">58 · Retired firefighter · 27 years on the job</p></header><div class="bio-copy"><p>My wife called the station one winter night. Our generator had kicked on. Water was coming through the kitchen ceiling. “Jack, I see three pipes. Which one is the shutoff?”</p><p>I’d spent years answering other families’ calls. I’d never shown my own family where that valve was.</p><p>After my shift, my daughter and I marked the spot. Then I let her lead me back to it. <strong>Could someone in your house do that if you weren’t home?</strong></p></div></div></div></div></section>
-<div class="story-bg"><div class="shell story-grid"><div class="story-main">
+<div class="story-bg"><div class="shell story-grid lesson-grid-solo"><div class="story-main">
 <section id="lessons"><header class="section-head"><h2>Three problems your generator can’t fix.</h2><p class="dek">Start with the one that made you wonder about your own home. Each preview takes 23 seconds.</p></header><div class="cards"><article class="lesson"><div class="lc"><header class="lt"><span class="eyebrow">The burst pipe</span><h3>A pipe bursts. You’re at work.</h3></header><div class="lb"><p>Ask someone at home to point out the main water shutoff. Leave the valve as it is. Could they find it without you?</p><p>Make a one-card shutoff map your family can follow if you miss their call.</p><button class="btn" type="button" data-story="pipe"><i class="play" aria-hidden="true"></i>Watch preview</button></div></div><div class="li"><img data-pic="pipe" alt="Jack helps a homeowner mark the wall beside her water shutoff."></div></article><article class="lesson"><div class="lc"><header class="lt"><span class="eyebrow">The dry tap</span><h3>The lights are on. The tap runs dry.</h3></header><div class="lb"><p>Three days of stored water for four people weighs about 100 pounds. Where would those jugs go tonight?</p><p>Work out how much your family and pets need and which shelves can take the weight.</p><button class="btn" type="button" data-story="water"><i class="play" aria-hidden="true"></i>Watch preview</button></div></div><div class="li"><img data-pic="water" alt="Jack helps a woman move the first water jug to use to the front of her pantry shelf."></div></article><article class="lesson"><div class="lc"><header class="lt"><span class="eyebrow">The missed call</span><h3>Mom always calls at seven. It’s seven thirty.</h3></header><div class="lb"><p>You text your brother. “Have you heard from her?” His reply comes straight back. “I thought you had.”</p><p>Test a check-in plan with a neighbor so everyone knows who follows up when a call is missed.</p><button class="btn" type="button" data-story="checkin"><i class="play" aria-hidden="true"></i>Watch preview</button></div></div><div class="li"><img data-pic="checkin" alt="Jack and a neighbor rehearse their check-in at the front door."></div></article></div></section>
-</div><aside class="aside" aria-label="30 Day Blackout Plan offer">
-  <div class="sticky-card">
-    <img class="rail-image" data-pic="product" alt="The digital guide with its printable household sheets">
-    <div class="rail-copy">
-      <h3>30 Day Blackout Plan</h3>
-      <div class="rail-cost"><strong>$27</strong><span>All 30 lessons</span></div>
-      <div class="box-gift">
-  <img data-pic="fridge-gift" alt="" width="90" height="90">
-  <div class="gift-details">
-    <div class="gift-heading">
-      <p class="gift-label">Free gift</p>
-      <p class="gift-title">Fridge Command Sheet</p>
-    </div>
-    <ul class="gift-benefits">
-      <li><span><mark>Find the water shutoff without searching.</mark></span></li>
-      <li><span><mark>See when to move food to the cooler.</mark></span></li>
-    </ul>
-  </div>
-</div>
-
-      <a href="#offer" class="btn">See the $27 plan</a>
-    </div>
-  </div>
-</aside></div></div>
+</div></div></div>
 
 <section id="pipe-comparison" class="pipe-demo" aria-labelledby="pipe-demo-title">
   <div class="shell pipe-layout">
@@ -670,85 +602,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </div>
 </section>
 
-<section id="house-tour" aria-labelledby="ht-title">
-  <div class="ht-wrap">
-    <header class="ht-head">
-      <h2 id="ht-title">10 places your home is vulnerable <span>in a blackout.</span></h2>
-      <p>Scroll through the house or tap a number to explore a room.</p>
-    </header>
-    <div class="ht-route">
-      <div class="ht-stage">
-        <div class="ht-strip">
-          <span class="ht-progress">Room <strong class="ht-count">01 / 10</strong></span>
-          <a class="ht-skip" data-ht-skip href="#program">Skip tour <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="ht-art">
-          <img data-pic="house" width="1448" height="1086" alt="A house in a blackout, cut open to show the bedrooms, kitchen, garage and basement. The stories alongside the house describe each numbered location.">
-          <div class="ht-pins" role="group" aria-label="Explore the ten locations"></div>
-        </div>
-        <div class="ht-location">
-          <span class="ht-label">Bedside table</span>
-          <div class="ht-controls" role="group" aria-label="Change location">
-            <button type="button" data-ht-prev aria-label="Previous room" disabled><span aria-hidden="true">←</span></button>
-            <button type="button" data-ht-next aria-label="Next room"><span aria-hidden="true">→</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="ht-cards">
-        <article class="ht-card is-current" id="ht-room-1" data-ht-index="0" data-room="Bedside table" data-x="12.22" data-y="31.77">
-          <p class="ht-meta">Day 04 <span>·</span> Bedside table</p>
-          <h3>Your phone is across the room.</h3>
-          <p>In the dark, even the walk to the dresser feels long. Set up a light you can reach from bed.</p>
-        </article>
-        <article class="ht-card" id="ht-room-2" data-ht-index="1" data-room="Medicine cabinet" data-x="70.03" data-y="26.80">
-          <p class="ht-meta">Day 02 <span>·</span> Medicine cabinet</p>
-          <h3>What’s the name on the bottle?</h3>
-          <p>Your usual pharmacy is closed. The pharmacist across town asks what you take. Make a wallet card with the details.</p>
-        </article>
-        <article class="ht-card" id="ht-room-3" data-ht-index="2" data-room="Upstairs landing" data-x="47.31" data-y="40.42">
-          <p class="ht-meta">Day 22 <span>·</span> Upstairs landing</p>
-          <h3>What if your usual way out is blocked?</h3>
-          <p>Ask everyone to point out a second way out of their bedroom. Walk through the options together in daylight.</p>
-        </article>
-        <article class="ht-card" id="ht-room-4" data-ht-index="3" data-room="Refrigerator" data-x="53.38" data-y="56.72">
-          <p class="ht-meta">Day 09 <span>·</span> Refrigerator</p>
-          <h3>Will dinner fit in the cooler?</h3>
-          <p>The fridge is warming up. Try packing the food you’d save into your cooler while there’s still time to make a plan.</p>
-        </article>
-        <article class="ht-card" id="ht-room-5" data-ht-index="4" data-room="Pantry" data-x="75.97" data-y="55.80">
-          <p class="ht-meta">Day 08 <span>·</span> Pantry</p>
-          <h3>A full pantry. Nothing for dinner.</h3>
-          <p>Those boxes of pasta all need the stove. Put together three days of meals your family will eat without cooking.</p>
-        </article>
-        <article class="ht-card" id="ht-room-6" data-ht-index="5" data-room="Front hall" data-x="33.36" data-y="62.15">
-          <p class="ht-meta">Day 26 <span>·</span> Front hall</p>
-          <h3>“I thought you packed it.”</h3>
-          <p>Everyone’s at the door, but the bag is empty. Pack each person’s essentials and see if they can carry their own bag.</p>
-        </article>
-        <article class="ht-card" id="ht-room-7" data-ht-index="6" data-room="Living-room window" data-x="15.88" data-y="53.22">
-          <p class="ht-meta">Day 17 <span>·</span> Living-room window</p>
-          <h3>There’s one seat nobody wants.</h3>
-          <p>You can feel that draft from the sofa. Find the gap and seal it before you have to spend a cold evening there.</p>
-        </article>
-        <article class="ht-card" id="ht-room-8" data-ht-index="7" data-room="Garage" data-x="88.26" data-y="61.42">
-          <p class="ht-meta">Day 27 <span>·</span> Garage</p>
-          <h3>The car is ready. The door won’t open.</h3>
-          <p>You press the button twice. Nothing. Check how your own garage door works without power and line up a backup ride.</p>
-        </article>
-        <article class="ht-card" id="ht-room-9" data-ht-index="8" data-room="Basement shutoff" data-x="23.27" data-y="84.71">
-          <p class="ht-meta">Day 05 <span>·</span> Basement shutoff</p>
-          <h3>Which valve stops the water?</h3>
-          <p>Water is coming through the ceiling and the pipes all look alike. Mark the main shutoff and make a map someone else can follow.</p>
-        </article>
-        <article class="ht-card" id="ht-room-10" data-ht-index="9" data-room="Basement storage" data-x="57.73" data-y="80.85">
-          <p class="ht-meta">Day 24 <span>·</span> Basement storage</p>
-          <h3>Grandma’s photos are on the floor.</h3>
-          <p>One wet cardboard box could cost you the family albums. Give irreplaceable things a labeled tote on a reachable shelf.</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <div class="story-bg story-second"><div class="shell story-grid"><div class="story-main">
 <section class="program phone-program" id="program" aria-labelledby="phone-heading">
@@ -920,7 +774,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </ol>
 </section>
 
-<section class="reviews" id="reviews"><div class="review-head"><div><h2>Customer reviews</h2></div><div class="navs"><button type="button" aria-label="Previous reviews" id="rev-prev">‹</button><button type="button" aria-label="Next reviews" id="rev-next">›</button></div></div><p class="fine">Fictional reviews for this mockup.</p><div class="review-track" id="review-track" aria-label="Sample review storyboards"><button class="review" data-story="review0" data-title="Dana · The shutoff" data-quote="I knew which valve it was. The surprise was finding out nobody else in my house did. Now my daughter can walk straight to it." aria-label="Open fictional review storyboard, Dana · The shutoff"><img data-pic="review0" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“My daughter can find it now.”</span><b>Dana · The shutoff</b></button><button class="review" data-story="review1" data-title="Peter · Water reserve" data-quote="We had a few jugs tucked away. When I counted them for the whole family, I finally knew how long they would last." aria-label="Open fictional review storyboard, Peter · Water reserve"><img data-pic="review1" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“I finally counted the jugs.”</span><b>Peter · Water reserve</b></button><button class="review" data-story="review2" data-title="Ruth · Check-ins" data-quote="Both my kids assumed the other one would call. Now we have one person who makes the first call and a neighbor who knows the plan." aria-label="Open fictional review storyboard, Ruth · Check-ins"><img data-pic="review2" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We picked who calls first.”</span><b>Ruth · Check-ins</b></button><button class="review" data-story="review3" data-title="Marco · Dinner drill" data-quote="We had plenty of food. What we couldn’t find was the can opener. The practice dinner caught that on an ordinary Tuesday." aria-label="Open fictional review storyboard, Marco · Dinner drill"><img data-pic="review3" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“We found the missing opener.”</span><b>Marco · Dinner drill</b></button></div></section>
+<section class="reviews" id="reviews"><div class="review-head"><div><h2>Customer reviews</h2></div><div class="navs"><button type="button" aria-label="Previous reviews" id="rev-prev">‹</button><button type="button" aria-label="Next reviews" id="rev-next">›</button></div></div><p class="fine">Sample reviews for this mockup. People and stories are fictional.</p><div class="review-track" id="review-track" aria-label="Sample review storyboards"><button class="review" data-story="review0" data-title="Dana · The shutoff" data-quote="I knew where the shutoff was, but my daughter didn’t. After we put the map on the fridge, I asked her to show me. She walked straight to the valve." aria-label="Open fictional review storyboard, Dana · The shutoff"><img data-pic="review0" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“I knew where the shutoff was, but my daughter didn’t. After we put the map on the fridge, I asked her to show me. She walked straight to the valve.”</span><b>Dana · The shutoff</b></button><button class="review" data-story="review1" data-title="Peter · Water reserve" data-quote="My wife and I thought the jugs in the garage would last us three days. We counted them on Saturday and came up short. Now we know how much is on the shelf." aria-label="Open fictional review storyboard, Peter · Water reserve"><img data-pic="review1" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“My wife and I thought the jugs in the garage would last us three days. We counted them on Saturday and came up short. Now we know how much is on the shelf.”</span><b>Peter · Water reserve</b></button><button class="review" data-story="review2" data-title="Ruth · Check-ins" data-quote="I live alone, and both my kids assumed the other one would call. We picked a check-in time and tried it with my neighbor before we needed it." aria-label="Open fictional review storyboard, Ruth · Check-ins"><img data-pic="review2" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“I live alone, and both my kids assumed the other one would call. We picked a check-in time and tried it with my neighbor before we needed it.”</span><b>Ruth · Check-ins</b></button><button class="review" data-story="review3" data-title="Marco · Dinner drill" data-quote="When we tried dinner with the lights out, all four of us opened different drawers looking for the can opener. It lives beside the cans now." aria-label="Open fictional review storyboard, Marco · Dinner drill"><img data-pic="review3" alt=""><span class="roundplay"><i class="play" aria-hidden="true"></i></span><span class="quote-over">“When we tried dinner with the lights out, all four of us opened different drawers looking for the can opener. It lives beside the cans now.”</span><b>Marco · Dinner drill</b></button></div></section>
 </div><aside class="aside" aria-label="30 Day Blackout Plan offer">
   <div class="sticky-card">
     <img class="rail-image" data-pic="product" alt="The digital guide with its printable household sheets">
@@ -946,13 +800,89 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </div>
 </aside></div></div>
 
-<section class="offer" id="offer" aria-labelledby="offer-title">
+<section id="community" class="community-band" aria-label="Join the 30 Day Blackout Plan">
+  <p id="community-note">Mockup only · 250,000 is a sample count.</p>
+  <a class="community-action" href="#offer" aria-describedby="community-note"><strong>Join 250,000 families</strong> <span>preparing for the next blackout</span></a>
+  <img class="community-photo" data-pic="community-neighbors" width="1600" height="800" alt="Fifteen neighbors gathered around a map, a lantern and a water jug at a household readiness workshop.">
+</section>
+
+<section id="curriculum" class="closing-curriculum" aria-labelledby="curriculum-title">
+  <div class="closing-inner">
+    <header class="closing-head">
+      <h2 id="curriculum-title">All 30 lessons at a glance</h2>
+      <p>Open a week to see what you’ll do at home. Start with the lesson your household needs first.</p>
+    </header>
+    <div class="course-weeks"><details class="course-week"><summary><img data-pic="water" alt="" width="86" height="61"><span><span class="week-label">Week 1 · Days 1–7</span><strong class="week-title">The first 72 hours</strong></span></summary><ol start="1" role="list">
+<li data-day="1"><span aria-label="Day 1">01</span>Water Reserve</li>
+<li data-day="2"><span aria-label="Day 2">02</span>Medication Plan</li>
+<li data-day="3"><span aria-label="Day 3">03</span>Medical Power Backup</li>
+<li data-day="4"><span aria-label="Day 4">04</span>Lights, Power Bank &amp; Radio</li>
+<li data-day="5"><span aria-label="Day 5">05</span>Utility Shut-Offs &amp; Map</li>
+<li data-day="6"><span aria-label="Day 6">06</span>Smoke &amp; CO Alarms</li>
+<li data-day="7"><span aria-label="Day 7">07</span>Generator &amp; Indoor Power Safety</li>
+</ol></details>
+<details class="course-week"><summary><img data-pic="pipe-after" alt="" width="86" height="61"><span><span class="week-label">Week 2 · Days 8–14</span><strong class="week-title">Food, hygiene &amp; freeze prep</strong></span></summary><ol start="8" role="list">
+<li data-day="8"><span aria-label="Day 8">08</span>No-Cook 72-Hour Pantry</li>
+<li data-day="9"><span aria-label="Day 9">09</span>Cooler &amp; Fridge Transfer</li>
+<li data-day="10"><span aria-label="Day 10">10</span>Safe Outdoor Cooking</li>
+<li data-day="11"><span aria-label="Day 11">11</span>Backup Handwashing Station</li>
+<li data-day="12"><span aria-label="Day 12">12</span>Emergency Backup Toilet</li>
+<li data-day="13"><span aria-label="Day 13">13</span>First-Aid Station</li>
+<li data-day="14"><span aria-label="Day 14">14</span>Pipe Freeze &amp; Warm Room Prep</li>
+</ol></details>
+<details class="course-week"><summary><img data-pic="pocket-maps" alt="" width="86" height="61"><span><span class="week-label">Week 3 · Days 15–21</span><strong class="week-title">Shelter, water &amp; utilities</strong></span></summary><ol start="15" role="list">
+<li data-day="15"><span aria-label="Day 15">15</span>Warmth Reserve Kit</li>
+<li data-day="16"><span aria-label="Day 16">16</span>Heat &amp; Cold Refuge Plan</li>
+<li data-day="17"><span aria-label="Day 17">17</span>Weather Seals &amp; Drafts</li>
+<li data-day="18"><span aria-label="Day 18">18</span>Fire Extinguisher Access</li>
+<li data-day="19"><span aria-label="Day 19">19</span>Offline Maps &amp; Local Communications</li>
+<li data-day="20"><span aria-label="Day 20">20</span>Backup Drinking Water</li>
+<li data-day="21"><span aria-label="Day 21">21</span>Safe Power Restoration</li>
+</ol></details>
+<details class="course-week"><summary><img data-pic="day26-cover" alt="" width="86" height="61"><span><span class="week-label">Week 4 · Days 22–30</span><strong class="week-title">Evacuation &amp; the household drill</strong></span></summary><ol start="22" role="list">
+<li data-day="22"><span aria-label="Day 22">22</span>Escape Routes &amp; Two Ways Out</li>
+<li data-day="23"><span aria-label="Day 23">23</span>Cash &amp; Essential Documents</li>
+<li data-day="24"><span aria-label="Day 24">24</span>Elevated Dry Storage</li>
+<li data-day="25"><span aria-label="Day 25">25</span>Hands-Free Light &amp; Comfort Kit</li>
+<li data-day="26"><span aria-label="Day 26">26</span>Grab-and-Go Bags</li>
+<li data-day="27"><span aria-label="Day 27">27</span>Vehicle or Transit Exit Plan</li>
+<li data-day="28"><span aria-label="Day 28">28</span>Dependent, Pet &amp; Buddy Evacuation</li>
+<li data-day="29"><span aria-label="Day 29">29</span>Family &amp; Neighbor Check-Ins</li>
+<li data-day="30"><span aria-label="Day 30">30</span>Lights-Out Household Drill</li>
+</ol></details></div>
+    <p class="tools-included"><strong>Also in the guide</strong> Fridge Command Sheet, wallet medication card, cold-food chart, shopping checklist and progress tracker.</p>
+  </div>
+</section>
+<section id="delivery" class="closing-delivery" aria-labelledby="delivery-title">
+  <div class="closing-inner">
+    <header class="closing-head"><h2 id="delivery-title">What happens after I buy?</h2></header>
+    <ol class="delivery-steps">
+      <li><span class="delivery-step" aria-hidden="true">1</span><div><h3>Check your inbox</h3><p>Your one-time $27 payment gets you an email with an instant download link for the 37-page PDF. No password or subscription.</p></div></li>
+      <li><span class="delivery-step" aria-hidden="true">2</span><div><h3>Read it your way</h3><p>Open the guide on your phone, tablet or computer. Save it for offline use or print the worksheets at home. No app to install.</p></div></li>
+      <li><span class="delivery-step" aria-hidden="true">3</span><div><h3>Try one task</h3><p>Start with what you have at home. Work in 10–15 minute stretches if you like. Many lessons list 20–30 minutes of hands-on time.</p></div></li>
+    </ol>
+  </div>
+</section>
+<div class="closing-checkout"><div class="closing-checkout-inner">
+  <section id="faq" class="closing-faq" aria-labelledby="faq-title">
+    <header class="closing-head"><h2 id="faq-title">Questions before you buy?</h2></header>
+    <div class="faq-items">
+      <details><summary>Will I get a book in the mail?</summary><p>You’ll receive a digital PDF by email. Nothing ships. Read all 37 pages on a screen or print just the sheets you want to keep on the fridge or in your wallet.</p></details>
+      <details><summary>I have a generator. What does the plan add?</summary><p>A generator can run appliances. These lessons help you store drinking water, make a shutoff map your family can find, and arrange who checks on a relative if a call is missed.</p></details>
+      <details><summary>Can I use it in a condo or apartment?</summary><p>Yes. Start with your water supply, medication card, lighting and exit plan. For shared utilities, ask building staff who has access and put their number on your fridge sheet.</p></details>
+      <details><summary>How much extra will supplies cost?</summary><p>The $27 covers the guide. Start with what you already own or can borrow. Each lesson lists its supplies and estimated cost. A family check-in can cost $0, pipe sleeves about $3–$9, and the full lights, radio and power-bank setup about $84–$91 if you need all of it.</p></details>
+      <details><summary>Can I do this if I’m not handy?</summary><p>Yes. Each lesson uses photos to walk you through a task. You can start by placing a flashlight by the bed or counting water jugs. For work on a shared system or equipment that needs servicing, the guide helps you identify whom to call.</p></details>
+      <details><summary>How do I get a refund?</summary><p>Email <a href="mailto:ryan@menopausewash.com?subject=Blackout%20Plan%20refund">ryan@menopausewash.com</a> within 30 days of purchase with the email address you used to order. You’ll receive the full $27 back and can keep the Fridge Command Sheet.</p></details>
+    </div>
+  </section>
+  <section class="offer" id="offer" aria-labelledby="offer-title">
   <article class="buy-box">
     <img class="box-photo" data-pic="workshop" alt="Jack Mercer with the Blackout Plan open on the counter, showing a homeowner how to use her fridge sheet.">
     <div class="box-body">
       <p class="box-format">30 lessons · 37-page digital guide</p>
       <h2 id="offer-title">30 Day Blackout Plan</h2>
-      <p class="box-description">Get your home ready for a blackout, one hands-on lesson at a time with Jack Mercer.</p>
+      <p class="box-description">Get the 37-page PDF, all 30 hands-on lessons and the printable household tools.</p>
+      <a class="entire-guide" href="#curriculum">See all 30 lessons</a>
       <p class="box-comparison">30 lessons × $5 each = <s>$150</s></p>
       <p class="box-current"><strong>$27</strong><span>One-time payment</span></p>
       <div class="box-gift">
@@ -969,12 +899,38 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </div>
 </div>
 
-      <button class="btn offer-cta" type="button" data-order="bundle">Get all 30 lessons for $27</button>
+      <p class="purchase-facts">One-time payment <span>·</span> Instant PDF access <span>·</span> No subscription</p>
+<button class="btn offer-cta" type="button" data-order="bundle">Get all 30 lessons for $27</button>
+<div class="payment-preview" aria-label="Illustrative payment methods for the checkout mockup">
+  <span class="card-badge visa-badge">VISA</span><span class="card-badge mc-badge"><i aria-hidden="true"></i>Mastercard</span><small>Checkout preview · no charge</small>
+</div>
+<section id="guarantee" class="refund-box" aria-labelledby="guarantee-title">
+  <h3 id="guarantee-title">30-day money-back guarantee</h3>
+  <p>Try the lessons at home. If the plan isn’t right for you, email us within 30 days of purchase for a <strong>full $27 refund</strong>. The Fridge Command Sheet is yours to keep.</p>
+  <p class="refund-contact">Questions or refunds?<br><a href="mailto:ryan@menopausewash.com?subject=30%20Day%20Blackout%20Plan">ryan@menopausewash.com</a></p>
+</section>
+
     </div>
   </article>
-</section></main>
+</section>
+</div></div>
+
+
+<section id="press" class="press-band" aria-labelledby="press-heading" aria-describedby="press-note">
+    <div class="press-heading">
+      <h2 id="press-heading">As Seen In</h2>
+    </div>
+    <p id="press-note">Mockup only · Example media placements</p>
+    <ul class="press-marks" aria-label="Example publications">
+      <li><img data-pic="press-this-old-house" width="720" height="155" alt="This Old House"></li>
+      <li><img data-pic="press-popular-mechanics" width="720" height="173" alt="Popular Mechanics"></li>
+      <li><img data-pic="press-family-handyman" width="720" height="159" alt="Family Handyman"></li>
+      <li><img data-pic="press-firehouse" width="720" height="171" alt="Firehouse"></li>
+    </ul>
+  </section>
+</main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","house":"assets/house-ff6dd5da.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-generator":"assets/compare-generator-10882f25.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-generator":"assets/compare-generator-10882f25.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
@@ -1045,13 +1001,13 @@ body:has(#lesson-reader[open]) {overflow:hidden}
     const native = typeof modal.showModal === 'function';
     modal.hidden = true;
 
-    const tour = document.getElementById('house-tour');
+    const community = document.getElementById('community');
     function updateRail() {
       const rail=document.getElementById('mobile-rail'), lessonsEl=document.getElementById('lessons'), offer=document.getElementById('offer');
       if (!rail || !lessonsEl || !offer) return;
-      const tourBounds = tour?.getBoundingClientRect();
-      const inTour = tourBounds && tourBounds.bottom > 0 && tourBounds.top < window.innerHeight;
-      const visible=!open && !inTour && lessonsEl.getBoundingClientRect().top < window.innerHeight && offer.getBoundingClientRect().top >= window.innerHeight;
+      const communityBounds = community?.getBoundingClientRect();
+      const inCommunity = communityBounds && communityBounds.bottom > 0 && communityBounds.top < window.innerHeight;
+      const visible=!open && !inCommunity && lessonsEl.getBoundingClientRect().top < window.innerHeight && offer.getBoundingClientRect().top >= window.innerHeight;
       rail.classList.toggle('active',visible);
       rail.setAttribute('aria-hidden',String(!visible));
       if ('inert' in rail) rail.inert=!visible;
@@ -1152,10 +1108,10 @@ body:has(#lesson-reader[open]) {overflow:hidden}
       show(button);
       const photo=images.product?'<img class="bp-product-photo" alt="30 Day Blackout Plan field guide and printable household references">':'';
       fill('Order preview','The 30 Day Blackout Plan',photo+
-        '<p class="bp-copy">All 30 hands-on lessons, the 37-page digital guide, and the printable Fridge Command Sheet.</p>'+
+        '<p class="bp-copy">All 30 lessons in one 37-page PDF, including the Fridge Command Sheet. One-time purchase with a 30-day money-back guarantee.</p>'+
         '<div class="bp-total"><span>One-time total</span><strong>$27</strong></div>'+
         '<button type="button" class="bp-primary" data-close>Back to the page</button>'+
-        '<p class="bp-note">Mockup only. No order is placed.</p>');
+        '<p class="bp-note">Checkout preview only. No payment is taken and no delivery email is sent.</p>');
       if(images.product) panel.querySelector('.bp-product-photo').src=images.product;
     }
 
@@ -1208,166 +1164,6 @@ body:has(#lesson-reader[open]) {overflow:hidden}
     updateRail();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
-})();
-</script><script>(() => {
-  const tour = document.getElementById('house-tour');
-  if (!tour) return;
-  const stage = tour.querySelector('.ht-stage');
-  const route = tour.querySelector('.ht-route');
-  const cards = Array.from(tour.querySelectorAll('.ht-card'));
-  const pinGroup = tour.querySelector('.ht-pins');
-  const count = tour.querySelector('.ht-count');
-  const label = tour.querySelector('.ht-label');
-  const previous = tour.querySelector('[data-ht-prev]');
-  const next = tour.querySelector('[data-ht-next]');
-  const mobile = window.matchMedia('(max-width: 825px)');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const houseImage = tour.querySelector('[data-pic="house"]');
-  if (houseImage.src) tour.style.setProperty('--ht-backdrop', 'url("' + houseImage.src + '")');
-
-  const pins = cards.map((card, index) => {
-    const pin = document.createElement('button');
-    const dot = document.createElement('span');
-    pin.type = 'button';
-    pin.className = 'ht-pin';
-    pin.dataset.htIndex = index;
-    pin.style.setProperty('--pin-x', card.dataset.x + '%');
-    pin.style.setProperty('--pin-y', card.dataset.y + '%');
-    pin.setAttribute('aria-label', 'Room ' + (index + 1) + ', ' + card.dataset.room);
-    pin.setAttribute('aria-controls', card.id);
-    pin.title = card.dataset.room;
-    dot.textContent = index + 1;
-    pin.append(dot);
-    pinGroup.append(pin);
-    return pin;
-  });
-
-  let active = -1;
-  let frame = 0;
-  let destination = null;
-  let travelTimer = 0;
-
-  function show(index) {
-    if (index === active) return;
-    active = index;
-    cards.forEach((card, position) => {
-      const current = position === index;
-      card.classList.toggle('is-current', current);
-      pins[position].tabIndex = current ? 0 : -1;
-      if (current) pins[position].setAttribute('aria-current', 'step');
-      else pins[position].removeAttribute('aria-current');
-    });
-    count.textContent = String(index + 1).padStart(2, '0') + ' / ' + cards.length;
-    label.textContent = cards[index].dataset.room;
-    previous.disabled = index === 0;
-    next.disabled = index === cards.length - 1;
-  }
-
-  function readingLine() {
-    if (mobile.matches && getComputedStyle(stage).position === 'sticky') {
-      return stage.offsetHeight + Math.min(45, (innerHeight - stage.offsetHeight) * .13);
-    }
-    return Math.max(60, Math.min(innerHeight * .23, 170, cards[0].offsetHeight - 24));
-  }
-
-  function fitFinalStop() {
-    let padding = 0;
-    if (!mobile.matches && getComputedStyle(stage).position === 'sticky') {
-      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-      padding = Math.max(0, stage.offsetHeight + stickyTop + 2 - readingLine() - cards[cards.length - 1].offsetHeight);
-    }
-    route.style.setProperty('--ht-tail', padding + 'px');
-    queueUpdate();
-  }
-
-  function stopTravelling() {
-    clearTimeout(travelTimer);
-    destination = null;
-  }
-
-  function updateFromScroll() {
-    frame = 0;
-    const line = readingLine();
-    if (destination !== null) {
-      const remaining = destination - window.scrollY;
-      if (Math.abs(remaining) > 3) return;
-      stopTravelling();
-    }
-    let current = 0;
-    for (let index = 1; index < cards.length; index++) {
-      if (cards[index].getBoundingClientRect().top > line + 2) break;
-      current = index;
-    }
-    show(current);
-  }
-
-  function queueUpdate() {
-    if (!frame) frame = requestAnimationFrame(updateFromScroll);
-  }
-
-  function moveTo(index) {
-    if (index < 0 || index >= cards.length) return;
-    stopTravelling();
-    show(index);
-    let top = window.scrollY + cards[index].getBoundingClientRect().top - readingLine();
-    if (index === 0 && getComputedStyle(stage).position === 'sticky') {
-      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-      top = window.scrollY + route.getBoundingClientRect().top - stickyTop;
-    }
-    destination = top;
-    window.scrollTo({ top, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-    travelTimer = setTimeout(() => {
-      stopTravelling();
-      queueUpdate();
-    }, 1400);
-  }
-
-  pins.forEach((pin, index) => pin.addEventListener('click', () => moveTo(index)));
-  previous.addEventListener('click', () => {
-    moveTo(active - 1);
-    if (previous.disabled) next.focus({ preventScroll: true });
-  });
-  next.addEventListener('click', () => {
-    moveTo(active + 1);
-    if (next.disabled) previous.focus({ preventScroll: true });
-  });
-  pinGroup.addEventListener('keydown', event => {
-    const offset = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
-    let target;
-    if (event.key === 'Home') target = 0;
-    else if (event.key === 'End') target = cards.length - 1;
-    else if (event.key in offset) target = Math.max(0, Math.min(cards.length - 1, active + offset[event.key]));
-    else return;
-    event.preventDefault();
-    moveTo(target);
-    pins[target].focus({ preventScroll: true });
-  });
-  tour.querySelector('[data-ht-skip]').addEventListener('click', () => {
-    stopTravelling();
-    const program = document.getElementById('program');
-    if (program) {
-      program.setAttribute('tabindex', '-1');
-      program.focus({ preventScroll: true });
-    }
-  });
-  const release = () => {
-    if (destination === null) return;
-    stopTravelling();
-    queueUpdate();
-  };
-  window.addEventListener('wheel', release, { passive: true });
-  window.addEventListener('touchstart', release, { passive: true });
-  window.addEventListener('scroll', queueUpdate, { passive: true });
-  window.addEventListener('resize', fitFinalStop);
-  if ('ResizeObserver' in window) {
-    const layoutObserver = new ResizeObserver(fitFinalStop);
-    layoutObserver.observe(stage);
-    layoutObserver.observe(cards[0]);
-    layoutObserver.observe(cards[cards.length - 1]);
-  }
-  fitFinalStop();
-  window.addEventListener('pageshow', queueUpdate);
-  updateFromScroll();
 })();
 </script><script>window.PHONE_LESSONS=[{"day": "01", "name": "Store three days of water", "title": "Water Reserve", "steps": [{"title": "Count your gallons", "body": "Allow at least one US gallon per person each day. For four people over three days, that\u2019s 12 gallons."}, {"title": "Check the seals", "body": "Look for leaks, cracks or broken cap seals as you check each jug."}, {"title": "Pick a sturdy shelf", "body": "Spread the weight across low shelves in a cool, dark spot away from cleaning supplies."}, {"title": "Mark the first jug", "body": "Put the earliest-dated jug in front and replace it when you use it."}]}, {"day": "04", "name": "Find light and local news", "title": "Lights, Power Bank & Radio", "steps": [{"title": "Set out two lights", "body": "Put a headlamp within reach of your bed and a flashlight by the exit. Test both."}, {"title": "Test the power bank", "body": "Unplug the charged bank, connect your phone and check for the charging symbol. Keep that cable with the bank."}, {"title": "Tune the radio", "body": "Find a clear local news station on battery power and write the frequency on the radio."}, {"title": "Set up local alerts", "body": "Enable emergency alerts on your phone and leave your utility\u2019s outage number on paper beside the radio."}]}, {"day": "26", "name": "Pack a bag you can carry", "title": "Grab-and-Go Bags", "steps": [{"title": "Choose each person\u2019s bag", "body": "Pick a bag each person can carry or move with their mobility aid."}, {"title": "Pack the basics", "body": "Pack water, ready-to-eat snacks, dry clothes and hygiene supplies. Keep heavier items close to your back."}, {"title": "Fill a dry pocket", "body": "Tuck your medication list, contact numbers and ID copies into a pocket that stays dry."}, {"title": "Try it on", "body": "Take the packed bag to the exit, then adjust the straps or arrange help if you need it."}]}];(() => {
   const section = document.getElementById('program');
