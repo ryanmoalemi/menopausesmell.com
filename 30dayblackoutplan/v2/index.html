@@ -254,71 +254,120 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 @media(max-height:530px){.reader-photo{height:108px}.reader-copy,.reader-heading{padding-top:10px}.reader-controls{padding-block:10px}}
 
 .plan-compare {
-  --cmp-ink:#152f42; --cmp-teal:#36d8bc; --cmp-rule:#d6e4df;
-  margin-top:clamp(38px,4.5vw,68px);
-  border:1px solid #bcd5d1; border-radius:24px;
-  padding:clamp(20px,3.2vw,42px);
-  background:linear-gradient(140deg,#e6f6ed,#f5faf3 65%,#fffaf2);
-  color:var(--cmp-ink); container:survival / inline-size;
+  --cmp-ink: #122c46;
+  --cmp-teal: #36d8bc;
+  --cmp-rule: #c6d7d8;
+  margin-top: clamp(38px, 4.5vw, 68px);
+  border: 1px solid #c1d8dc;
+  border-radius: 24px;
+  padding: clamp(26px, 3.9vw, 58px) clamp(18px, 3.4vw, 48px) clamp(24px, 3.1vw, 45px);
+  background: linear-gradient(158deg, #e2f2f6 0%, #f1f7f5 43%, #fffaf1 100%);
+  color: var(--cmp-ink);
 }
-.compare-heading {display:flex;align-items:center;gap:clamp(10px,3vw,35px);justify-content:space-between}
-.compare-heading>div {flex:1}
-.compare-heading h2 {font-size:clamp(37px,3.75vw,55px);line-height:1.02;letter-spacing:-.055em;text-wrap:initial}
-.compare-heading h2 em {display:block;color:#085f58;font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.045em}
-.compare-heading p {max-width:44ch;margin-top:12px;font-size:clamp(16px,1.35vw,20px);line-height:1.38;color:#354f59}
-.compare-guide {width:clamp(100px,19%,177px);height:auto;object-fit:contain;flex:none}
-.compare-picker,.compare-mobile-label {display:none}
-.compare-visually-hidden {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.compare-matrix {width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:25px 0 0;font-size:clamp(16px,1.2vw,19px);line-height:1.32}
-.compare-matrix th,.compare-matrix td {text-align:left;border:0;overflow-wrap:break-word}
-.compare-matrix .compare-feature {width:17%}
-.compare-matrix thead th:not(.compare-feature) {border-radius:13px 13px 0 0;background:#f1f3ec;border-top:5px solid #7b8a80;padding:16px 13px 14px;vertical-align:bottom;font:800 clamp(19px,1.55vw,24px)/1.1 Archivo,Arial,sans-serif;letter-spacing:-.04em}
-.compare-matrix thead th[data-course="protocol"] {border-top-color:#547889;background:#ecf2f2}
-.compare-matrix thead th[data-course="creek"] {border-top-color:#a67b4d;background:#f9f0df}
-.compare-matrix thead th.compare-ours {background:var(--cmp-teal);border-top-color:#0a705f;color:#103b38}
-.compare-matrix tbody th {font-weight:750;color:#324b52;padding:16px 10px 16px 0;border-top:1px solid var(--cmp-rule)}
-.compare-matrix tbody td {vertical-align:middle;padding:16px 13px;background:#fff;border-top:1px solid var(--cmp-rule);border-right:1px solid #e1e8e4}
-.compare-matrix tbody td.compare-ours {border-right:none;background:var(--cmp-teal);color:#103b38;border-top:1px solid #24b99f;font-weight:650}
-.compare-matrix tbody tr:last-child td {border-radius:0 0 12px 12px}
-.compare-matrix .compare-prices td {font:800 clamp(23px,2.1vw,31px)/1.1 Archivo,Arial,sans-serif;letter-spacing:-.045em}
-.compare-matrix button {display:flex;width:fit-content;align-items:center;gap:6px;min-height:44px;margin-top:8px;border:1px solid #17836f;border-radius:99px;padding:4px 11px;background:transparent;color:#073e39;font:750 14px/1.14 DM,Arial,sans-serif;text-align:left}
-.compare-matrix button i {width:0;height:0;flex:none;border-left:7px solid currentColor;border-block:4px solid transparent}
-.compare-matrix button:hover {background:#b9f6e8}
-.compare-sources {margin:15px 0 0;font:400 14px/1.5 DM,Arial,sans-serif;color:#405652}
-.compare-sources a {font-weight:650;text-underline-offset:2px}
-@container survival (max-width:625px) {
-  .compare-heading {gap:8px}
-  .compare-heading h2 {font-size:clamp(31px,6.7vw,43px)}
-  .compare-picker {display:flex;align-items:stretch;gap:5px;padding:0;margin:19px 0 0;border:0;min-width:0}
-  .compare-picker legend {padding:0;margin:0 0 7px;font-weight:700;font-size:14px}
-  .compare-picker label {position:relative;display:flex;flex:1;min-width:0}
-  .compare-picker input {width:1px;height:1px;position:absolute;opacity:0;left:50%;top:50%}
-  .compare-picker span {display:flex;align-items:center;justify-content:center;width:100%;padding:6px 8px;min-height:44px;text-align:center;cursor:pointer;border:1px solid #8ca8a3;border-radius:9px;background:#fff;color:#354d4e;font:700 14px/1.14 DM,Arial,sans-serif}
-  .compare-picker input:checked + span {background:#183f43;border-color:#183f43;color:#fff}
-  .compare-picker input:focus-visible + span {outline:3px solid #1468a0;outline-offset:2px}
-  .plan-compare[data-peer="protocol"] .compare-matrix [data-course="creek"],
-  .plan-compare[data-peer="creek"] .compare-matrix [data-course="protocol"] {display:none}
-  .compare-matrix .compare-feature,.compare-matrix tbody th {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .compare-matrix {margin-top:15px;font-size:16px}
-  .compare-matrix th:not(.compare-feature),.compare-matrix td {width:50%}
-  .compare-matrix thead th:not(.compare-feature) {font-size:clamp(17px,4.5vw,22px);padding:12px 10px}
-  .compare-matrix tbody td {padding:11px 10px}
-  .compare-matrix .compare-mobile-label {display:block;font:750 12px/1.3 DM,Arial,sans-serif;letter-spacing:.01em;color:#4f6569;margin-bottom:4px}
-  .compare-matrix .compare-prices td {font-size:25px}
-  .compare-sources {font-size:13px}
+.compare-heading {text-align: center}
+.compare-heading h2 {
+  margin: 0 auto;
+  font-size: clamp(36px, 4.1vw, 63px);
+  letter-spacing: -.055em;
+  line-height: 1.02;
 }
-@container survival (max-width:405px) {
-  .compare-heading {display:block;position:relative}
-  .compare-heading h2 {max-width:calc(100% - 78px);font-size:clamp(30px,7vw,37px)}
-  .compare-guide {position:absolute;right:-2px;top:0;width:77px}
-  .compare-heading p {margin-top:10px;font-size:16px}
+.compare-heading h2 em {
+  display: block; color: #075f59;
+  font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -.045em;
 }
-@media(max-width:625px){
-  .plan-compare {padding:20px 11px 16px;border-radius:17px}
+.compare-heading p {
+  max-width: 49ch; margin: 14px auto 0;
+  color: #30485b; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.43;
 }
-@media(forced-colors:active) {
-  .compare-matrix th,.compare-matrix td,.compare-picker span {outline:1px solid CanvasText}
-  .compare-picker input:checked + span {outline:3px solid Highlight;outline-offset:-3px}
+.compare-matrix {
+  --cmp-radius: 16px;
+  border-collapse: separate; border-spacing: 0; table-layout: fixed;
+  width: 100%; margin: clamp(25px, 2.8vw, 40px) 0 0;
+  font-size: clamp(17px, 1.45vw, 22px); line-height: 1.25;
+}
+.compare-scenario-col {width: 29%}
+.compare-alone-col {width: 33%}
+.compare-matrix th, .compare-matrix td {border: 0; padding: 0}
+.compare-matrix thead th {vertical-align: bottom}
+.compare-matrix thead .compare-scenario {
+  text-align: left; padding: 0 12px 15px 0;
+  color: #3c5362; font: 700 15px/1.18 DM, Arial, sans-serif;
+}
+.compare-matrix .compare-alone, .compare-matrix .compare-plus {
+  position: relative;
+  padding: 0 8px 17px;
+  text-align: center;
+  vertical-align: top;
+}
+.compare-matrix .compare-alone::before, .compare-matrix .compare-plus::before {
+  content: '';
+  position: absolute; inset: 22% 0 0;
+  background: #fff; border-radius: var(--cmp-radius) var(--cmp-radius) 0 0;
+}
+.compare-matrix .compare-plus::before {background: var(--cmp-teal)}
+.compare-photo {
+  position: relative; z-index: 1;
+  width: 100%; height: clamp(105px, 10vw, 155px); margin: 0 auto 9px;
+  object-fit: contain; object-position: center bottom;
+}
+.compare-alone .compare-photo {filter: saturate(.25); transform: scale(.85); transform-origin: center bottom}
+.compare-plus .compare-photo {transform: scale(1.18); transform-origin: center bottom}
+.plan-compare .course-device {
+  display: grid; justify-items: center; align-content: end;
+}
+.plan-compare .device-screen {
+  display: grid; align-content: center; justify-items: start; gap: 7%;
+  width: min(71%, 138px); aspect-ratio: 1.49;
+  padding: 8% 8% 6%; box-sizing: border-box;
+  background: #eceeef; border: clamp(2px, .25vw, 4px) solid #78848a;
+  border-bottom-width: clamp(3px, .4vw, 6px); border-radius: 7% 7% 2% 2%;
+}
+.plan-compare .device-screen i {
+  display: block; height: clamp(2px, .24vw, 4px); border-radius: 2px; background: #b9c1c5;
+}
+.plan-compare .device-screen i:nth-child(1) {width: 54%}
+.plan-compare .device-screen i:nth-child(2) {width: 88%}
+.plan-compare .device-screen i:nth-child(3) {width: 72%}
+.plan-compare .device-base {
+  width: min(85%, 168px); height: clamp(4px, .5vw, 8px); background: #8d979c;
+  border-radius: 0 0 48% 48% / 0 0 90% 90%;
+}
+.plan-compare .compare-alone .compare-option {color: #4b555b}
+.compare-option {
+  position: relative; display: block; z-index: 1;
+  font: 800 clamp(18px, 1.8vw, 28px)/1.1 Archivo, Arial, sans-serif;
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.compare-matrix tbody th, .compare-matrix tbody td {
+  vertical-align: middle; padding: 15px 13px;
+  overflow-wrap: break-word;
+}
+.compare-matrix tbody th {
+  text-align: left; padding-left: 0; color: #243b50;
+  font-weight: 700; letter-spacing: -.025em; border-top: 1px dashed var(--cmp-rule);
+}
+.compare-matrix tbody td {text-align: center; color: #3b4c5b}
+.compare-matrix tbody td:nth-child(2) {background: white; border-top: 1px dashed var(--cmp-rule)}
+.compare-matrix tbody td:last-child {background: var(--cmp-teal); color: #073a37; font-weight: 700}
+.compare-matrix tbody tr:last-child td {border-radius: 0 0 var(--cmp-radius) var(--cmp-radius)}
+.compare-matrix tbody tr:last-child th {border-bottom: 1px dashed var(--cmp-rule)}
+@media (max-width: 625px) {
+  .plan-compare {border-radius: 18px; padding: 24px 10px 17px}
+  .compare-heading h2 {font-size: clamp(30px, 8vw, 44px)}
+  .compare-heading p {max-width: 39ch; font-size: 16px; line-height: 1.35; margin: 10px auto 0}
+  .compare-matrix {--cmp-radius: 11px; margin-top: 28px; font-size: clamp(15px, 3.9vw, 18px); line-height: 1.21}
+  .compare-scenario-col {width: 25%}
+  .compare-alone-col {width: 34%}
+  .compare-matrix thead .compare-scenario {font-size: 13px; padding: 0 5px 11px 0}
+  .compare-option {font-size: clamp(15px, 4vw, 20px); min-height: 2.2em}
+  .compare-option span {display: block}
+  .compare-matrix .compare-alone,.compare-matrix .compare-plus {padding: 0 4px 11px}
+  .compare-photo {height: clamp(62px, 18vw, 96px); margin-bottom: 7px}
+  .compare-matrix tbody th,.compare-matrix tbody td {padding: 12px 6px}
+  .compare-matrix tbody th {padding-left: 0}
+}
+@media (forced-colors: active) {
+  .compare-matrix th,.compare-matrix td {outline: 1px solid CanvasText}
 }
 
 .pocket-section {
@@ -529,12 +578,101 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .refund-box {padding:13px}
 }
 
+.jack-feature {
+  --feature-paper:#fffcf8; --feature-ink:#2f1c26; --feature-accent:#8b174c;
+  padding:clamp(40px,5.5vw,82px) 0 clamp(44px,5vw,74px);
+  background:var(--feature-paper);color:var(--feature-ink);
+}
+.jack-article {width:min(920px,calc(100% - 70px));margin-inline:auto}
+.jack-header {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(145px,17vw,216px);
+  grid-template-areas:"kicker cover" "title cover" "deck cover" "credit cover";
+  column-gap:clamp(26px,4.5vw,72px);align-items:start;
+  padding:16px 0 clamp(22px,3vw,37px);border-top:3px solid var(--feature-ink);
+  border-bottom:1px solid #ddcfd1;
+}
+.jack-kicker {grid-area:kicker;display:flex;align-items:center;gap:12px;color:var(--feature-accent);font:700 12px/1.35 DM,Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase}
+.jack-kicker span {border-right:1px solid #bca1ad;padding-right:12px;color:#53434a}
+.jack-header h2 {grid-area:title;margin:14px 0 12px;max-width:16ch;color:#321324;font:800 clamp(44px,4.5vw,69px)/1.015 Archivo,Arial,sans-serif;letter-spacing:-.055em;text-wrap:balance}
+.jack-deck {grid-area:deck;max-width:47ch;color:#4c3740;font:400 clamp(19px,1.6vw,24px)/1.35 DM,Arial,sans-serif}
+.jack-credit {grid-area:credit;margin-top:21px}
+.jack-credit strong,.jack-credit p>span {display:block}
+.jack-credit strong {font:700 17px/1.3 DM,Arial,sans-serif}
+.jack-credit p>span {margin-top:3px;font:600 15px/1.38 DM,Arial,sans-serif;color:var(--feature-accent)}
+.jack-credit .jack-disclosure {max-width:60ch;margin-top:9px;color:#655860;font:400 13px/1.45 DM,Arial,sans-serif}
+.jack-cover {grid-area:cover;align-self:center;padding:7px}
+.jack-cover img {width:100%;height:auto;transform:rotate(1.5deg);box-shadow:4px 8px 14px #38142420}
+.jack-reading,.jack-photo {margin-inline:auto}
+.jack-reading {width:100%;max-width:646px;font:400 clamp(18px,1.42vw,21px)/1.56 DM,Arial,sans-serif}
+.jack-header + .jack-reading {margin-top:clamp(25px,3.3vw,45px)}
+.jack-reading p+p {margin-top:.75em}
+.jack-reading h3 {margin:1.08em 0 .43em;color:#351a27;font-size:clamp(29px,2.6vw,38px);line-height:1.1;letter-spacing:-.045em;text-wrap:initial}
+.jack-reading blockquote {margin:.45em 0 .62em;padding:2px 0 2px clamp(12px,2vw,23px);border-left:4px solid #c44670;color:var(--feature-accent);font:italic 600 clamp(26px,2.7vw,39px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+.jack-photo {width:100%;max-width:754px;margin-block:clamp(21px,2.7vw,35px)}
+.jack-photo img {width:100%;height:auto;aspect-ratio:3 / 2;border-radius:4px}
+.jack-photo figcaption {margin-top:8px;padding-left:11px;border-left:2px solid #c29061;color:#584d50;font:400 15px/1.42 DM,Arial,sans-serif}
+.jack-next {display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:9px;font:700 17px/1.28 DM,Arial,sans-serif;color:var(--feature-accent);text-underline-offset:4px}
+@media(max-width:660px){
+  .jack-article {width:calc(100% - 38px)}
+  .jack-header {grid-template-columns:minmax(0,1fr) clamp(88px,23vw,120px);grid-template-areas:"kicker kicker" "title title" "deck deck" "credit cover";column-gap:14px;padding-top:12px;padding-bottom:19px}
+  .jack-header h2 {font-size:clamp(36px,8.7vw,53px);max-width:19ch;margin:13px 0 9px}
+  .jack-deck {font-size:19px;max-width:44ch}
+  .jack-cover {align-self:center;padding:2px;margin-top:14px}
+  .jack-credit {align-self:center;margin-top:15px}
+  .jack-credit p>span {font-size:14px}
+  .jack-credit .jack-disclosure {font-size:12px;margin-top:7px}
+  .jack-reading {font-size:18px;line-height:1.54}
+  .jack-photo {margin-block:21px}
+  .jack-photo figcaption {font-size:14px}
+  .jack-feature {padding-top:32px}
+}
+
 </style></head><body><main>
 <section class="hero" id="hero"><div class="shell"><h1><span class="break1">Your generator</span> <em>will not save you</em><br class="deskbreak"><span class="break2">during a blackout.</span></h1>
 <div class="video-block"><button type="button" class="main-video" data-story="hero" aria-label="Watch the opening video storyboard"><img data-pic="hero" alt="A homeowner catches water coming through the ceiling while the generator runs outside."><span class="hero-play"><i class="play" aria-hidden="true"></i>Watch video</span></button>
 <div class="quote"><div><span class="eyebrow">From the video</span><blockquote>“As a firefighter, I kept hearing the same two sounds on winter calls. A generator humming outside. Water hitting the kitchen floor.”</blockquote></div><img data-pic="portrait" alt="Jack Mercer"></div></div></div></section>
-<section class="bio" id="jack"><div class="shell"><div class="bio-inner"><figure class="cover"><img data-pic="magazine" alt="Fictional FIREFIGHTER magazine cover featuring Jack Mercer."><figcaption class="fine">Mock cover. Jack and his story are fictional.</figcaption></figure>
-<div class="bio-txt"><header><span class="eyebrow">Meet your guide</span><h2>Hi, I’m Jack Mercer.</h2><p class="role">58 · Retired firefighter · 27 years on the job</p></header><div class="bio-copy"><p>My wife called the station one winter night. Our generator had kicked on. Water was coming through the kitchen ceiling. “Jack, I see three pipes. Which one is the shutoff?”</p><p>I’d spent years answering other families’ calls. I’d never shown my own family where that valve was.</p><p>After my shift, my daughter and I marked the spot. Then I let her lead me back to it. <strong>Could someone in your house do that if you weren’t home?</strong></p></div></div></div></div></section>
+<section class="jack-feature" id="jack" aria-labelledby="jack-headline">
+  <article class="jack-article">
+    <header class="jack-header">
+      <p class="jack-kicker"><span>Advertorial</span>Meet your guide</p>
+      <h2 id="jack-headline">The night my wife called the fire station</h2>
+      <p class="jack-deck">I could talk a stranger through an emergency. Then my wife asked me a question about our own basement.</p>
+      <div class="jack-credit">
+        <p><strong>By Jack Mercer</strong><span>58 · Retired firefighter · 27 years on the job</span></p>
+        <p class="jack-disclosure">Mockup edition. Jack, his story and the magazine cover are fictional. The photos illustrate the story.</p>
+      </div>
+      <figure class="jack-cover">
+        <img data-pic="magazine" width="824" height="1099" alt="Illustrated FIREFIGHTER magazine cover with Jack Mercer standing beside a fire engine.">
+      </figure>
+    </header>
+    <div class="jack-reading">
+      <p>By the time my wife called the station that winter evening, she’d already moved the coffee maker and found a bucket. Water was coming through the kitchen ceiling. I could hear it hitting the plastic while we talked.</p>
+      <p>“How long have the lights been out?” I asked. “They’re back on, Jack. The generator’s running.” She wanted to know how to stop the water.</p>
+    </div>
+    <figure class="jack-photo">
+      <img data-pic="feature-call" width="1200" height="800" loading="lazy" decoding="async" alt="Jack’s wife holds the phone to her ear and moves a yellow bucket under a ceiling leak beside the kitchen window.">
+      <figcaption>The kitchen lights had come back on. The drip above the counter was getting faster.</figcaption>
+    </figure>
+    <div class="jack-reading">
+      <p>I asked her to take the phone downstairs. When she got to the bottom, she said,</p>
+      <blockquote>“Jack, I see three pipes. Which one is the shutoff?”</blockquote>
+      <p>I almost said, “The one on the left.” Then I realized I was picturing the pipes from the stairs. I didn’t know which way she was facing. We switched to video. Once she held the phone back far enough for me to see the wall, I recognized the valve. She shut off the water.</p>
+      <h3>The test at Sunday breakfast</h3>
+      <p>After my shift, we walked downstairs together. I’d passed that valve every December carrying boxes of Christmas lights. So had my wife and daughter. Somehow, in all those trips, I’d never pointed it out.</p>
+      <p>At the kitchen table we sketched the route and put a star where the pipe came into the house. We taped the drawing to the fridge and marked the pipe with yellow tape.</p>
+      <p>Our daughter came by for breakfast on Sunday. I handed her the map. “Show me where you’d go if you got the same call as Mom.” I started to follow her downstairs. My wife caught my sleeve, so I stayed put.</p>
+    </div>
+    <figure class="jack-photo">
+      <img data-pic="feature-map" width="1200" height="800" loading="lazy" decoding="async" alt="Their adult daughter holds a hand-drawn map and points to the red shutoff handle on the copper pipe marked with yellow tape.">
+      <figcaption>We left the valve alone for the practice run. Our daughter’s job was to find it with the map.</figcaption>
+    </figure>
+    <div class="jack-reading jack-ending">
+      <p>A minute later my phone buzzed. She’d sent me a picture of the yellow tag. I hadn’t had to say a word.</p>
+      <p>That’s where Day 5 of the Blackout Plan came from. You draw a map of your own shutoff and hand it to someone who wasn’t there when you drew it. If they have to call you from the basement, you’ll know which part of the map to change.</p>
+      <a class="jack-next" href="#lessons">See the three lesson previews <span aria-hidden="true">↓</span></a>
+    </div>
+  </article>
+</section>
 <div class="story-bg"><div class="shell story-grid lesson-grid-solo"><div class="story-main">
 <section id="lessons"><header class="section-head"><h2>Three problems your generator can’t fix.</h2><p class="dek">Start with the one that made you wonder about your own home. Each preview takes 23 seconds.</p></header><div class="cards"><article class="lesson"><div class="lc"><header class="lt"><span class="eyebrow">The burst pipe</span><h3>A pipe bursts. You’re at work.</h3></header><div class="lb"><p>Ask someone at home to point out the main water shutoff. Leave the valve as it is. Could they find it without you?</p><p>Make a one-card shutoff map your family can follow if you miss their call.</p><button class="btn" type="button" data-story="pipe"><i class="play" aria-hidden="true"></i>Watch preview</button></div></div><div class="li"><img data-pic="pipe" alt="Jack helps a homeowner mark the wall beside her water shutoff."></div></article><article class="lesson"><div class="lc"><header class="lt"><span class="eyebrow">The dry tap</span><h3>The lights are on. The tap runs dry.</h3></header><div class="lb"><p>Three days of stored water for four people weighs about 100 pounds. Where would those jugs go tonight?</p><p>Work out how much your family and pets need and which shelves can take the weight.</p><button class="btn" type="button" data-story="water"><i class="play" aria-hidden="true"></i>Watch preview</button></div></div><div class="li"><img data-pic="water" alt="Jack helps a woman move the first water jug to use to the front of her pantry shelf."></div></article><article class="lesson"><div class="lc"><header class="lt"><span class="eyebrow">The missed call</span><h3>Mom always calls at seven. It’s seven thirty.</h3></header><div class="lb"><p>You text your brother. “Have you heard from her?” His reply comes straight back. “I thought you had.”</p><p>Test a check-in plan with a neighbor so everyone knows who follows up when a call is missed.</p><button class="btn" type="button" data-story="checkin"><i class="play" aria-hidden="true"></i>Watch preview</button></div></div><div class="li"><img data-pic="checkin" alt="Jack and a neighbor rehearse their check-in at the front door."></div></article></div></section>
 </div></div></div>
@@ -642,58 +780,52 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </article>
 </dialog>
 
-<section id="compare" class="plan-compare" aria-labelledby="compare-heading" data-peer="protocol">
+<section id="compare" class="plan-compare" aria-labelledby="compare-heading">
   <header class="compare-heading">
-    <div>
-      <h2 id="compare-heading">Which survival program <em>fits your family?</em></h2>
-      <p>Compare what you get, what you’ll practice at home, and what each program costs.</p>
-    </div>
-    <img class="compare-guide" data-pic="compare-plan" width="524" height="450" alt="The 30 Day Blackout Plan and its printable Fridge Command Sheet">
+    <h2 id="compare-heading">Which survival plan <em>fits your family?</em></h2>
+    <p>See what you’ll learn, what you’ll practice, and what each program costs.</p>
   </header>
-  <fieldset class="compare-picker">
-    <legend>Compare the Blackout Plan with</legend>
-    <label><input type="radio" name="survival-peer" value="protocol" checked><span>Protocol Survival</span></label>
-    <label><input type="radio" name="survival-peer" value="creek"><span>Disaster Ready Home</span></label>
-  </fieldset>
   <table class="compare-matrix" aria-labelledby="compare-heading">
+    <colgroup><col class="compare-scenario-col"><col class="compare-alone-col"><col></colgroup>
     <thead>
       <tr>
-        <th class="compare-feature" scope="col"><span class="compare-visually-hidden">Program details</span></th>
-        <th data-course="protocol" scope="col">Protocol Survival System</th>
-        <th data-course="creek" scope="col">The Disaster Ready Home</th>
-        <th class="compare-ours" scope="col">30 Day Blackout Plan</th>
+        <th scope="col" class="compare-scenario">At a glance</th>
+        <th scope="col" class="compare-alone">
+          <span class="compare-photo course-device" aria-hidden="true">
+            <span class="device-screen"><i></i><i></i><i></i></span>
+            <span class="device-base"></span>
+          </span>
+          <span class="compare-option">The Disaster <span>Ready Home</span></span>
+        </th>
+        <th scope="col" class="compare-plus">
+          <img data-pic="compare-plan" alt="" class="compare-photo" width="524" height="450">
+          <span class="compare-option">30 Day <span>Blackout Plan</span></span>
+        </th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">Best for</th>
-        <td data-course="protocol"><span class="compare-mobile-label" aria-hidden="true">Best for</span>Planning for two weeks without power</td>
-        <td data-course="creek"><span class="compare-mobile-label" aria-hidden="true">Best for</span>Building a long-term food and water pantry</td>
-        <td class="compare-ours">Getting the whole family ready for a blackout, one task a day</td>
+        <th scope="row">Main focus</th>
+        <td>Long-term food and water storage</td>
+        <td>Getting your family through a blackout</td>
       </tr>
       <tr>
-        <th scope="row">What you get</th>
-        <td data-course="protocol"><span class="compare-mobile-label" aria-hidden="true">What you get</span>5 PDF guides and an offline inventory app</td>
-        <td data-course="creek"><span class="compare-mobile-label" aria-hidden="true">What you get</span>120+ videos with Creek Stewart</td>
-        <td class="compare-ours">37-page PDF with 30 photo lessons and a printable fridge sheet</td>
+        <th scope="row">Format</th>
+        <td>120+ videos</td>
+        <td>30 photo lessons in a printable guide</td>
       </tr>
       <tr>
-        <th scope="row">A task you’ll do</th>
-        <td data-course="protocol"><span class="compare-mobile-label" aria-hidden="true">A task you’ll do</span>Log the water you’ve stored to see how many days it will last.</td>
-        <td data-course="creek"><span class="compare-mobile-label" aria-hidden="true">A task you’ll do</span>Choose containers and pack dry staples for long-term storage.</td>
-        <td class="compare-ours">Make a map so anyone at home can find the water shutoff.
-          <button type="button" data-story="pipe" aria-label="Preview Day 5, Utility Shut-Offs and Map" aria-haspopup="dialog"><i aria-hidden="true"></i>Preview Day 5</button>
-        </td>
+        <th scope="row">Sample task</th>
+        <td>Pack dry staples for long-term storage</td>
+        <td>Map the water shutoff so everyone can find it</td>
       </tr>
-      <tr class="compare-prices">
-        <th scope="row">Program price</th>
-        <td data-course="protocol"><span class="compare-mobile-label" aria-hidden="true">Program price</span>$19</td>
-        <td data-course="creek"><span class="compare-mobile-label" aria-hidden="true">Program price</span>$69</td>
-        <td class="compare-ours">$27</td>
+      <tr>
+        <th scope="row">Price</th>
+        <td>$69</td>
+        <td>$27 one time</td>
       </tr>
     </tbody>
   </table>
-  <p class="compare-sources">Program details and listed prices from <a href="https://griddowncommand.com/">Protocol Survival</a> and <a href="https://www.outdoorcore.com/courses/how-to-build-a-long-term-food-storage-pantry-for-bug-in-survival">Creek Stewart’s OutdoorCore</a>.</p>
 </section>
 
 <section class="pocket-section" id="listicle" aria-labelledby="pocket-heading">
@@ -891,16 +1023,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </section>
 </main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp"};</script><script>
-  const comparison = document.getElementById('compare');
-  const coursePicker = comparison.querySelector('.compare-picker');
-  function showSelectedCourse() {
-    comparison.dataset.peer = coursePicker.querySelector('input:checked').value;
-  }
-  coursePicker.addEventListener('change', showSelectedCourse);
-  window.addEventListener('pageshow', showSelectedCourse);
-  showSelectedCourse();
-</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp","feature-call":"assets/feature-call-900a6f9e.webp","feature-map":"assets/feature-map-58ec5821.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
