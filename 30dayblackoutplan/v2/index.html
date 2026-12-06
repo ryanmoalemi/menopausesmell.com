@@ -299,7 +299,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   text-align: center;
   vertical-align: top;
 }
-.compare-matrix .compare-alone::before, .compare-matrix .compare-plus::before {
+.compare-matrix .compare-plus::before {
   content: '';
   position: absolute; inset: 22% 0 0;
   background: #fff; border-radius: var(--cmp-radius) var(--cmp-radius) 0 0;
@@ -310,29 +310,14 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   width: 100%; height: clamp(105px, 10vw, 155px); margin: 0 auto 9px;
   object-fit: contain; object-position: center bottom;
 }
-.compare-alone .compare-photo {filter: saturate(.25); transform: scale(.85); transform-origin: center bottom}
 .compare-plus .compare-photo {transform: scale(1.18); transform-origin: center bottom}
-.plan-compare .course-device {
-  display: grid; justify-items: center; align-content: end;
+.compare-matrix .compare-alone {vertical-align:bottom}
+.plan-compare .compare-alone .compare-option {
+  color:#4c565b;font:600 clamp(16px,1.45vw,22px)/1.18 DM,Arial,sans-serif;letter-spacing:-.015em;
 }
-.plan-compare .device-screen {
-  display: grid; align-content: center; justify-items: start; gap: 7%;
-  width: min(71%, 138px); aspect-ratio: 1.49;
-  padding: 8% 8% 6%; box-sizing: border-box;
-  background: #eceeef; border: clamp(2px, .25vw, 4px) solid #78848a;
-  border-bottom-width: clamp(3px, .4vw, 6px); border-radius: 7% 7% 2% 2%;
+.compare-sample-note {
+  display:block;margin:0 auto 5px;color:#556165;font:400 13px/1.25 DM,Arial,sans-serif;
 }
-.plan-compare .device-screen i {
-  display: block; height: clamp(2px, .24vw, 4px); border-radius: 2px; background: #b9c1c5;
-}
-.plan-compare .device-screen i:nth-child(1) {width: 54%}
-.plan-compare .device-screen i:nth-child(2) {width: 88%}
-.plan-compare .device-screen i:nth-child(3) {width: 72%}
-.plan-compare .device-base {
-  width: min(85%, 168px); height: clamp(4px, .5vw, 8px); background: #8d979c;
-  border-radius: 0 0 48% 48% / 0 0 90% 90%;
-}
-.plan-compare .compare-alone .compare-option {color: #4b555b}
 .compare-option {
   position: relative; display: block; z-index: 1;
   font: 800 clamp(18px, 1.8vw, 28px)/1.1 Archivo, Arial, sans-serif;
@@ -347,7 +332,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   font-weight: 700; letter-spacing: -.025em; border-top: 1px dashed var(--cmp-rule);
 }
 .compare-matrix tbody td {text-align: center; color: #3b4c5b}
-.compare-matrix tbody td:nth-child(2) {background: white; border-top: 1px dashed var(--cmp-rule)}
+.compare-matrix tbody td:nth-child(2) {background:#f3f4f2;color:#4c565b; border-top: 1px dashed var(--cmp-rule)}
 .compare-matrix tbody td:last-child {background: var(--cmp-teal); color: #073a37; font-weight: 700}
 .compare-matrix tbody tr:last-child td {border-radius: 0 0 var(--cmp-radius) var(--cmp-radius)}
 .compare-matrix tbody tr:last-child th {border-bottom: 1px dashed var(--cmp-rule)}
@@ -361,6 +346,8 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .compare-matrix thead .compare-scenario {font-size: 13px; padding: 0 5px 11px 0}
   .compare-option {font-size: clamp(15px, 4vw, 20px); min-height: 2.2em}
   .compare-option span {display: block}
+  .compare-sample-note {font-size:12px}
+  .plan-compare .compare-alone .compare-option {font-size:clamp(15px,3.9vw,18px);min-height:0}
   .compare-matrix .compare-alone,.compare-matrix .compare-plus {padding: 0 4px 11px}
   .compare-photo {height: clamp(62px, 18vw, 96px); margin-bottom: 7px}
   .compare-matrix tbody th,.compare-matrix tbody td {padding: 12px 6px}
@@ -782,8 +769,8 @@ body:has(#lesson-reader[open]) {overflow:hidden}
 
 <section id="compare" class="plan-compare" aria-labelledby="compare-heading">
   <header class="compare-heading">
-    <h2 id="compare-heading">Which survival plan <em>fits your family?</em></h2>
-    <p>See what you’ll learn, what you’ll practice, and what each program costs.</p>
+    <h2 id="compare-heading">What will your family <em>have ready?</em></h2>
+    <p>All 30 photo lessons for $27. Here’s what you can put in place before the next blackout.</p>
   </header>
   <table class="compare-matrix" aria-labelledby="compare-heading">
     <colgroup><col class="compare-scenario-col"><col class="compare-alone-col"><col></colgroup>
@@ -791,11 +778,8 @@ body:has(#lesson-reader[open]) {overflow:hidden}
       <tr>
         <th scope="col" class="compare-scenario">At a glance</th>
         <th scope="col" class="compare-alone">
-          <span class="compare-photo course-device" aria-hidden="true">
-            <span class="device-screen"><i></i><i></i><i></i></span>
-            <span class="device-base"></span>
-          </span>
-          <span class="compare-option">The Disaster <span>Ready Home</span></span>
+          <span class="compare-sample-note">Fictional example</span>
+          <span class="compare-option">Sample survival course</span>
         </th>
         <th scope="col" class="compare-plus">
           <img data-pic="compare-plan" alt="" class="compare-photo" width="524" height="450">
@@ -805,24 +789,24 @@ body:has(#lesson-reader[open]) {overflow:hidden}
     </thead>
     <tbody>
       <tr>
-        <th scope="row">Main focus</th>
-        <td>Long-term food and water storage</td>
-        <td>Getting your family through a blackout</td>
+        <th scope="row">Drinking water</th>
+        <td>Water storage tips</td>
+        <td>Three days of drinking water on your shelf</td>
       </tr>
       <tr>
-        <th scope="row">Format</th>
-        <td>120+ videos</td>
-        <td>30 photo lessons in a printable guide</td>
+        <th scope="row">Water shutoff</th>
+        <td>A sample plumbing diagram</td>
+        <td>A map your family can follow straight to the valve</td>
       </tr>
       <tr>
-        <th scope="row">Sample task</th>
-        <td>Pack dry staples for long-term storage</td>
-        <td>Map the water shutoff so everyone can find it</td>
+        <th scope="row">Family check-in</th>
+        <td>A blank contact list</td>
+        <td>A backup caller if Mom misses her check-in</td>
       </tr>
       <tr>
-        <th scope="row">Price</th>
-        <td>$69</td>
-        <td>$27 one time</td>
+        <th scope="row">During an outage</th>
+        <td>Course notes to look through</td>
+        <td>A fridge command sheet and a medication card in your wallet</td>
       </tr>
     </tbody>
   </table>
