@@ -614,6 +614,28 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   .jack-feature {padding-top:32px}
 }
 
+.jack-tries {
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.9fr);
+  grid-template-areas:"title photo" "checklist photo" "snapshot photo";
+  gap:0 clamp(22px,3.1vw,42px);align-items:start;max-width:850px;
+  margin:clamp(27px,3.4vw,45px) auto clamp(26px,3vw,40px);padding-top:clamp(16px,2vw,25px);
+  border-top:1px solid #cbbfc1;scroll-margin-top:18px;
+}
+.jack-tries h3 {grid-area:title;margin:0 0 .43em;color:#351a27;font-size:clamp(29px,2.6vw,38px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
+.jack-tries>p {font:400 clamp(18px,1.42vw,21px)/1.56 DM,Arial,sans-serif}
+.jack-list-attempt {grid-area:checklist}
+.jack-photo-attempt {grid-area:snapshot;margin-top:.75em}
+.jack-evidence {grid-area:photo;width:100%;align-self:center}
+.jack-evidence img {width:100%;height:auto;border-radius:4px}
+.jack-evidence figcaption {margin-top:8px;padding-left:11px;border-left:2px solid #c29061;color:#584d50;font:400 15px/1.42 DM,Arial,sans-serif}
+@media(max-width:760px) {
+  .jack-tries {display:block;max-width:646px}
+  .jack-tries>p {font-size:18px;line-height:1.54}
+  .jack-evidence {margin-block:18px}
+  .jack-evidence figcaption {font-size:14px}
+  .jack-photo-attempt {margin:0}
+}
+
 </style></head><body><main>
 <section class="hero" id="hero"><div class="shell"><h1><span class="break1">Your generator</span> <em>will not save you</em><br class="deskbreak"><span class="break2">during a blackout.</span></h1>
 <div class="video-block"><button type="button" class="main-video" data-story="hero" aria-label="Watch the opening video storyboard"><img data-pic="hero" alt="A homeowner catches water coming through the ceiling while the generator runs outside."><span class="hero-play"><i class="play" aria-hidden="true"></i>Watch video</span></button>
@@ -644,9 +666,19 @@ body:has(#lesson-reader[open]) {overflow:hidden}
       <p>I asked her to take the phone downstairs. When she got to the bottom, she said,</p>
       <blockquote>“Jack, I see three pipes. Which one is the shutoff?”</blockquote>
       <p>I almost said, “The one on the left.” Then I realized I was picturing the pipes from the stairs. I didn’t know which way she was facing. We switched to video. Once she held the phone back far enough for me to see the wall, I recognized the valve. She shut off the water.</p>
+    </div>
+    <section class="jack-tries" id="failed-alternatives" aria-labelledby="jack-tries-title">
+      <h3 id="jack-tries-title">What I tried before we drew the map</h3>
+      <p class="jack-list-attempt">We already had an emergency checklist in the kitchen drawer. When I got home, I found the line that said “Find water shutoff.” It had a check beside it, in my handwriting. My wife could have read that list from top to bottom and still had to call me.</p>
+      <figure class="jack-evidence">
+        <img data-pic="feature-checklist" width="1100" height="733" alt="A checked-off household list beside a phone showing a close-up of a red valve handle on a copper pipe." decoding="async" loading="lazy">
+        <figcaption>My Saturday checklist and the first picture I sent our daughter.</figcaption>
+      </figure>
+      <p class="jack-photo-attempt">So I went downstairs, took a close-up of the red handle and texted it to our daughter. “Which end of the basement is that, Dad?” she wrote back. I looked at my picture again. I’d cropped out the stairs, the shelves and everything else she might recognize.</p>
+    </section>
+    <div class="jack-reading">
       <h3>The test at Sunday breakfast</h3>
-      <p>After my shift, we walked downstairs together. I’d passed that valve every December carrying boxes of Christmas lights. So had my wife and daughter. Somehow, in all those trips, I’d never pointed it out.</p>
-      <p>At the kitchen table we sketched the route and put a star where the pipe came into the house. We taped the drawing to the fridge and marked the pipe with yellow tape.</p>
+      <p>This time my wife started the drawing at the basement stairs. She sketched the route she’d walked the night before, and I put a star at the valve. We taped the map to the fridge and marked the pipe with yellow tape.</p>
       <p>Our daughter came by for breakfast on Sunday. I handed her the map. “Show me where you’d go if you got the same call as Mom.” I started to follow her downstairs. My wife caught my sleeve, so I stayed put.</p>
     </div>
     <figure class="jack-photo">
@@ -1007,7 +1039,7 @@ body:has(#lesson-reader[open]) {overflow:hidden}
   </section>
 </main>
 <div class="mobile-rail" id="mobile-rail"><span>30 lessons · $27</span><a href="#offer" class="btn">See the plan</a></div><dialog id="modal"><div id="panel"></div></dialog>
-<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp","feature-call":"assets/feature-call-900a6f9e.webp","feature-map":"assets/feature-map-58ec5821.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
+<script>window.IMAGES={"hero":"assets/hero-51a8b92c.webp","portrait":"assets/portrait-12d4ddd1.webp","magazine":"assets/magazine-eea9c126.webp","product":"assets/product-92c6887d.webp","workshop":"assets/workshop-6992f252.webp","pipe-before":"assets/pipe-before-7589d4b2.webp","pipe-after":"assets/pipe-after-7feab567.webp","fridge-gift":"assets/fridge-gift-06cca58a.webp","pipe":"assets/pipe-eb0fab28.webp","water":"assets/water-24989a40.webp","checkin":"assets/checkin-787c3409.webp","dinner":"assets/dinner-0b3d3c2f.webp","review0":"assets/review0-35ad594c.webp","review1":"assets/review1-1cb034f2.webp","review2":"assets/review2-39be975d.webp","review3":"assets/review3-8afb8b1c.webp","day01-step1":"assets/day01-step1-b9c73b88.webp","day01-step2":"assets/day01-step2-aa28091e.webp","day01-step3":"assets/day01-step3-49c17b48.webp","day01-step4":"assets/day01-step4-8864bce0.webp","day04-cover":"assets/day04-cover-33473de9.webp","day04-step1":"assets/day04-step1-03cd4d68.webp","day04-step2":"assets/day04-step2-32bc7d09.webp","day04-step3":"assets/day04-step3-6b1e41c5.webp","day04-step4":"assets/day04-step4-622a905e.webp","day26-cover":"assets/day26-cover-d5201cae.webp","day26-step1":"assets/day26-step1-cfbba948.webp","day26-step2":"assets/day26-step2-48fa242b.webp","day26-step3":"assets/day26-step3-d7ceef5f.webp","day26-step4":"assets/day26-step4-2d514e09.webp","pocket-cash":"assets/pocket-cash-40f1f29a.webp","pocket-meds":"assets/pocket-meds-fcf89682.webp","pocket-maps":"assets/pocket-maps-b9753f86.webp","compare-plan":"assets/compare-plan-07fd331e.webp","press-this-old-house":"assets/press-this-old-house-d00ae516.webp","press-popular-mechanics":"assets/press-popular-mechanics-bc2b9a18.webp","press-family-handyman":"assets/press-family-handyman-9534bbc8.webp","press-firehouse":"assets/press-firehouse-636c599b.webp","community-neighbors":"assets/community-neighbors-bd6eecb3.webp","feature-call":"assets/feature-call-900a6f9e.webp","feature-map":"assets/feature-map-58ec5821.webp","feature-checklist":"assets/feature-checklist-20e84ed8.webp"};</script><script>document.querySelectorAll('[data-pic]').forEach(i=>i.src=window.IMAGES[i.dataset.pic]);</script><script>(() => {
   'use strict';
 
   function install() {
