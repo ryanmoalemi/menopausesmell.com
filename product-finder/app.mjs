@@ -63,7 +63,7 @@ function render({focus=false,restoreId=null}={}){
  recommendationReveal.cancel();pendingReveal=false;
  if(failed){renderError();return;}
  if(step==='area'){
-  question('Where do you notice the smell?',`<p class="helper">Choose one area to get started.</p><div class="area-grid"><div class="body-pillar">${body(true)}</div><fieldset class="choices"><legend class="sr-only">Choose the area where you notice the smell</legend>${AREAS.map(([v,l,i])=>choice('area',v,l,{art:i,checked:answers.area===v})).join('')}</fieldset></div>${footer(!!answers.area)}`,'area-screen','<div class="finder-introduction"><p class="intro-title">Stop guessing what to try for menopause odor.</p><p>Find a starting product, see why it fits, and skip formulas that already failed. Matched to your concern and skin needs.</p></div>');
+  question('Where do you notice the smell?',`<p class="helper">Choose one area to get started.</p><div class="area-grid"><div class="body-pillar">${body(true)}</div><fieldset class="choices"><legend class="sr-only">Choose the area where you notice the smell</legend>${AREAS.map(([v,l,i])=>choice('area',v,l,{art:i,checked:answers.area===v})).join('')}</fieldset></div>${footer(!!answers.area)}`,'area-screen','<div class="finder-introduction"><p class="intro-title">Find your next product for menopause odor.</p><p class="intro-detail">Matched to your concern, skin needs and what hasn’t worked.</p><p class="intro-reassurance">Free <span aria-hidden="true">·</span> No email required</p></div>');
  }else if(step==='concern'){
   const kind=concernKind(answers),under=kind==='underarms';
   const [title,help]=({

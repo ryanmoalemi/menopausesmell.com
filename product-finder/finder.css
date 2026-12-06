@@ -480,3 +480,35 @@ body.has-result-layout .site-header,body.has-state-result .site-header{display:f
  .area-screen .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
  .area-screen .choice{min-height:54px}
 }
+
+/* Question-first entry: a concrete payoff, honest reassurance and easy scanning.
+   Short in-app viewports retain the compact grid above so every choice fits. */
+.area-screen .finder-introduction{display:grid;gap:3px}
+.area-screen .finder-introduction .intro-title{margin:0}
+.area-screen .intro-reassurance{font-size:12px;font-weight:600;color:var(--leaf)}
+.area-screen .intro-reassurance span{margin:0 5px}
+@media(max-width:767px){.finder-shell.has-area-screen{padding-bottom:4px}}
+@media(min-width:768px){
+ .area-screen .finder-introduction{grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
+ .area-screen .intro-detail{grid-column:1}
+ .area-screen .intro-reassurance{grid-column:2;grid-row:1/3;font-size:13px;white-space:nowrap}
+}
+@media(min-width:768px) and (min-height:680px){
+ .area-screen .area-grid{grid-template-columns:148px minmax(0,1fr)}
+ .area-screen .choices{grid-template-columns:1fr;gap:7px}
+ .area-screen .choice{min-height:44px;padding:9px 14px}
+ .area-screen .body-picture{height:260px;width:130px}
+}
+@media(max-width:767px) and (min-height:740px){
+ .area-screen .body-pillar{display:none}
+ .area-screen .area-grid{grid-template-columns:1fr}
+ .area-screen .choices{grid-template-columns:1fr;gap:7px}
+ .area-screen .choice{font-size:16px;min-height:46px;padding:10px 12px;gap:10px}
+ .area-screen .choice>.icon{width:22px;height:22px}
+ .area-screen .finder-introduction{padding:8px 10px;margin-bottom:9px}
+ .area-screen .journey-progress{margin-bottom:9px}
+ .area-screen .question-footer{margin-top:9px;padding-top:9px}
+}
+@media(min-width:568px) and (max-width:767px) and (max-height:450px){
+ .area-screen .finder-introduction{display:none}
+}
