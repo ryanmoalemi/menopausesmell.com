@@ -118,3 +118,9 @@ Results-design references: https://docs.revenuehunt.com/how-to-guides/show-resul
 ## Recommendation fixes, 2026-11-16
 
 See [ad-readiness-2026-11-16.md](ad-readiness-2026-11-16.md) for the current recommendation, exact-product exclusion, benefits, purchase-check, result-order and isolated aggregate measurement changes. Earlier no-analytics descriptions above describe historical releases. Amazon searches are now labeled Find on Amazon; no additional exact listings were guessed.
+
+## Reading question drop-off
+
+Use event counts from the same reporting interval and the same numeric `step_number` (1–4). In GA4, expose `step_number` as an event-scoped custom dimension if it is not already registered. `finder_step_view` counts a displayed question and `finder_step` counts advancing past it. Subtract advances from views to estimate how many loaded finders reached that position without advancing. Shorter routes can finish before step 4. Counts show question positions only.
+
+Visits, starts (first advance), each position viewed or advanced, and completions each count once per loaded finder page, including when someone goes back or edits an answer. A reload begins a new visit. Shopping clicks are raw clicks and may repeat. Restrict comparisons to after the step-view release; older step submissions could repeat. Privacy settings, blockers, denied-consent reporting, and visits crossing reporting windows can affect totals. Site-side counts do not establish a purchase or identify an individual's exit.

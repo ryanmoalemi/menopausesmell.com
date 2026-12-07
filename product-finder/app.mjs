@@ -2,7 +2,7 @@ import {loadFinderData} from './finder-data.mjs?v=541741d809e9';
 import {createRecommendationReveal,loadingSteps,canCelebrate} from './loading.mjs?v=1dcfb2a0806e';
 import {AREAS,SENSITIVITIES,ALLERGENS,CONCERNS,TRIED_CATEGORIES,triedOptions,productApproach,freshAnswers,concernKind,toggleExclusive,changeArea,careReason,routeAfterConcern,routeAfterSensitivity,resultFor,eligibleProducts,amazonURL,validateCatalog,finderPath,resultIntro,careMessage,historyMessage,allergyReviewNeeded} from './engine.mjs?v=002687d6e089';
 import {reviewsForProduct,featuredReviews,REVIEW_TAG_LABELS} from './reviews.mjs?v=4cfc2c1ec21f';
-import {createMetrics} from './metrics.mjs?v=62388ea05da2';
+import {createMetrics} from './metrics.mjs?v=0fcf59945a68';
 let measure=()=>{},started=false,pendingReveal=false;
 const root=document.querySelector('#finder'),dialog=document.querySelector('#finder-dialog'),dialogContent=document.querySelector('#dialog-content'),announcer=document.querySelector('#announcer');
 const recommendationReveal=createRecommendationReveal({root,isPaused:()=>document.hidden||dialog.open});
@@ -41,6 +41,7 @@ function footer(enabled,label='Continue'){return `<div class="question-footer">$
 function question(title,content,cls='',intro=''){
  const split=content.lastIndexOf('<div class="question-footer">');
  root.innerHTML=`<section class="question-wrap ${cls}">${intro}${progress()}<div class="step-content">${notice?`<p class="inline-notice" role="status">${esc(notice)}</p>`:''}<h1 id="question-heading" tabindex="-1">${title}</h1>${content.slice(0,split)}</div>${content.slice(split)}</section>`;
+ measure('finder_step_view',finderPath(answers).indexOf(step)+1);
 }
 function summary(){return `<div class="concern-summary">${body()}<div><p class="summary-label">Your starting point</p>${chips()}</div></div>`;}
 function productChoice(p,search=false){

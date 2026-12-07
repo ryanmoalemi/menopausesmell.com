@@ -41,6 +41,7 @@ function footer(enabled,label='Continue'){return `<div class="question-footer">$
 function question(title,content,cls='',intro=''){
  const split=content.lastIndexOf('<div class="question-footer">');
  root.innerHTML=`<section class="question-wrap ${cls}">${intro}${progress()}<div class="step-content">${notice?`<p class="inline-notice" role="status">${esc(notice)}</p>`:''}<h1 id="question-heading" tabindex="-1">${title}</h1>${content.slice(0,split)}</div>${content.slice(split)}</section>`;
+ measure('finder_step_view',finderPath(answers).indexOf(step)+1);
 }
 function summary(){return `<div class="concern-summary">${body()}<div><p class="summary-label">Your starting point</p>${chips()}</div></div>`;}
 function productChoice(p,search=false){

@@ -13,9 +13,9 @@ if(/^G-[A-Z0-9]+$/.test(measurementId)){
  window.addEventListener('message',event=>{
   if(event.source!==window.parent||event.data?.type!=='finder-count')return;
   const {name,step}=event.data;
-  if(!['finder_open','finder_start','finder_step','finder_complete','finder_product_click'].includes(name))return;
+  if(!['finder_open','finder_start','finder_step_view','finder_step','finder_complete','finder_product_click'].includes(name))return;
   const params={...context,send_to:measurementId};
-  if(name==='finder_step'){
+  if(name==='finder_step'||name==='finder_step_view'){
    if(!Number.isInteger(step)||step<1||step>4)return;
    params.step_number=step;
   }
